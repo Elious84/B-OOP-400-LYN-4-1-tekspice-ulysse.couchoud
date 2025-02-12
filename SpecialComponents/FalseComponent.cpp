@@ -1,0 +1,23 @@
+/*
+** EPITECH PROJECT, 2025
+** Untitled (Workspace)
+** File description:
+** FalseComponent
+*/
+
+#include "FalseComponent.hpp"
+
+nts::FalseComponent::FalseComponent()
+{
+}
+
+nts::FalseComponent::~FalseComponent()
+{
+}
+
+nts::Tristate nts::FalseComponent::compute(std::size_t pin)
+{
+    if (pin != 1)
+        exit(84);
+    return nts::Tristate::False;
+}   
