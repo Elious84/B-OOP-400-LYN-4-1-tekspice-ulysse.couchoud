@@ -7,6 +7,9 @@
 
 #pragma once
 #include "IComponent.hpp"
+#include <string>
+#include <map>
+#include <utility>
 
 namespace nts {
     class AComponent : public nts::IComponent {
@@ -14,10 +17,11 @@ namespace nts {
             AComponent();
             ~AComponent();
             void simulate(std::size_t tick);
+            virtual nts::Tristate compute(std::size_t pin) = 0;
             void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin); 
-            IComponent *getLink(std::size_t pin) const;
+            Tristate getLink(std::size_t pin) const;
         protected:
-            std::size_t pin;
-            IComponent *link;
+            std::size_t _pin;
+            std::map<std::size_t, std::pair<IComponent *, std::size_t>> _link;
     };
 };

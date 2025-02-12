@@ -21,10 +21,17 @@ void nts::AComponent::simulate(std::size_t)
 
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
 {
-    
+    _link[pin] = std::make_pair(&other, otherPin);
 }
 
-nts::IComponent *nts::AComponent::getLink(std::size_t pin) const
+nts::Tristate nts::AComponent::getLink(std::size_t pin) const
 {
-    
+    auto pos = _link.find(pin);
+
+    if (pos == _link.end())
+        exit(84);
+    IComponent *linkedComponent = pos->second.first;
+    std::size_t linkedPin = pos->second.second;
+
+    return linkedComponent->compute(linkedPin);
 }
