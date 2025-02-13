@@ -20,4 +20,4 @@ nts::Tristate nts::FalseComponent::compute(std::size_t pin)
     if (pin != 1)
         exit(84);
     return nts::Tristate::False;
-}   
+}

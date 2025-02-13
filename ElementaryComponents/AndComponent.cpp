@@ -19,10 +19,6 @@ nts::Tristate nts::AndComponent::compute(std::size_t pin)
 {
     if (pin != 3)
         exit(84);
-    auto pos = _link.find(pin);
-
-    if (pos == _link.end())
-        exit(84);
 
     nts::Tristate pin1 = this->getLink(1);
     nts::Tristate pin2 = this->getLink(2);
