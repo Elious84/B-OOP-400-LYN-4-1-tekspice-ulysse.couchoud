@@ -9,6 +9,7 @@
 
 nts::AndComponent::AndComponent()
 {
+    _maxPin = 3;
 }
 
 nts::AndComponent::~AndComponent()

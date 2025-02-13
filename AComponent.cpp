@@ -21,6 +21,8 @@ void nts::AComponent::simulate(std::size_t)
 
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
 {
+    if (_maxPin < pin)
+        exit(84);
     _link[pin] = std::make_pair(&other, otherPin);
 }
 

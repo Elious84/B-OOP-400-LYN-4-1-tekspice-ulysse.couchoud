@@ -9,6 +9,7 @@
 
 nts::NotComponent::NotComponent()
 {
+    _maxPin = 2;
 }
 
 nts::NotComponent::~NotComponent()

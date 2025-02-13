@@ -9,6 +9,7 @@
 
 nts::TrueComponent::TrueComponent()
 {
+    _maxPin = 1;
 }
 
 nts::TrueComponent::~TrueComponent()

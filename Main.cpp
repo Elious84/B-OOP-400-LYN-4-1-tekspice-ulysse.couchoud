@@ -35,8 +35,6 @@ int main ( void )
     std::unique_ptr <nts::IComponent> input2 = std::make_unique <nts::TrueComponent> ();
     std :: unique_ptr < nts :: IComponent > inverter = std :: make_unique < nts :: NotComponent >() ;
 
-    // input2->setLink(1, *input1, 1);
-    // std::cout << input2->getLink(1) << std::endl;
     gate->setLink (1, *input1, 1) ;
     gate->setLink (2 , * input2 , 1) ;
     inverter->setLink (1 , * gate , 3) ;
