@@ -30,8 +30,10 @@ nts::Tristate nts::AComponent::getLink(std::size_t pin) const
 {
     auto pos = _link.find(pin);
 
-    if (pos == _link.end())
+    if (_maxPin < pin)
         exit(84);
+    if (pos == _link.end())
+        return Undefined;
     IComponent *linkedComponent = pos->second.first;
     std::size_t linkedPin = pos->second.second;
 

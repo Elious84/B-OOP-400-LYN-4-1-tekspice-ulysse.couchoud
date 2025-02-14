@@ -8,7 +8,7 @@
 #pragma once
 #include "IComponent.hpp"
 
-class Circuit : public nts::IComponent {
+class Circuit {
     public:
         Circuit();
         ~Circuit();
