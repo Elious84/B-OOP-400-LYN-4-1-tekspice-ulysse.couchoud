@@ -8,8 +8,13 @@
 SRC = ./Main.cpp\
 	./SpecialComponents/FalseComponent.cpp \
 	./SpecialComponents/TrueComponent.cpp \
+	./SpecialComponents/ClockComponent.cpp \
+	./SpecialComponents/InputComponent.cpp \
+	./SpecialComponents/OutputComponent.cpp \
 	./ElementaryComponents/AndComponent.cpp \
 	./ElementaryComponents/NotComponent.cpp \
+	./ElementaryComponents/OrComponent.cpp \
+	./ElementaryComponents/XorComponent.cpp \
 	./AComponent.cpp\
 	./Circuit.cpp\
 

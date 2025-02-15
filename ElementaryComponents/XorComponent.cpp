@@ -19,7 +19,7 @@ nts::XorComponent::~XorComponent()
 nts::Tristate nts::XorComponent::compute(std::size_t pin)
 {
     if (pin != 3)
-        throw nts::AComponent::Error("ERROR: The pin should be the output");
+        throw nts::AComponent::Error("XOR ERROR: The pin should be the output");
 
     nts::Tristate pin1 = this->getLink(1);
     nts::Tristate pin2 = this->getLink(1);

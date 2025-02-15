@@ -19,7 +19,7 @@ nts::NotComponent::~NotComponent()
 nts::Tristate nts::NotComponent::compute(std::size_t pin)
 {
     if (pin != 2)
-        throw nts::AComponent::Error("ERROR: The pin should be the output");
+        throw nts::AComponent::Error("NOT ERROR: The pin should be the output");
 
     nts::Tristate pin1 = this->getLink(1);
 

@@ -19,7 +19,7 @@ nts::OrComponent::~OrComponent()
 nts::Tristate nts::OrComponent::compute(std::size_t pin)
 {
     if (pin != 3)
-        throw nts::AComponent::Error("ERROR: The pin should be the output");
+        throw nts::AComponent::Error("OR ERROR: The pin should be the output");
 
     nts::Tristate pin1 = this->getLink(1);
     nts::Tristate pin2 = this->getLink(1);
