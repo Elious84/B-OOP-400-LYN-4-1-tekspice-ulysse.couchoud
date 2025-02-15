@@ -6,18 +6,18 @@
 ##
 
 SRC = ./Main.cpp\
-	./SpecialComponents/FalseComponent.cpp \
-	./SpecialComponents/TrueComponent.cpp \
-	./SpecialComponents/ClockComponent.cpp \
-	./SpecialComponents/InputComponent.cpp \
-	./SpecialComponents/OutputComponent.cpp \
-	./ElementaryComponents/AndComponent.cpp \
-	./ElementaryComponents/NotComponent.cpp \
-	./ElementaryComponents/OrComponent.cpp \
-	./ElementaryComponents/XorComponent.cpp \
+	./src/SpecialComponents/FalseComponent.cpp \
+	./src/SpecialComponents/TrueComponent.cpp \
+	./src/SpecialComponents/ClockComponent.cpp \
+	./src/SpecialComponents/InputComponent.cpp \
+	./src/SpecialComponents/OutputComponent.cpp \
+	./src/ElementaryComponents/AndComponent.cpp \
+	./src/ElementaryComponents/NotComponent.cpp \
+	./src/ElementaryComponents/OrComponent.cpp \
+	./src/ElementaryComponents/XorComponent.cpp \
 	./src/Parsing.cpp \
-	./AComponent.cpp\
-	./Circuit.cpp\
+	./src/AComponent.cpp\
+	./src/Circuit.cpp\
 
 OBJ = $(SRC:.cpp=.o)
 

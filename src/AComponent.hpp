@@ -7,10 +7,6 @@
 
 #pragma once
 #include "IComponent.hpp"
-#include <string>
-#include <map>
-#include <utility>
-#include <exception>
 
 namespace nts {
     class AComponent : public nts::IComponent {

@@ -139,149 +139,149 @@ MyTests/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/build
 .PHONY : MyTests/fast
 
-AComponent.o: AComponent.cpp.o
-.PHONY : AComponent.o
+src/AComponent.o: src/AComponent.cpp.o
+.PHONY : src/AComponent.o
 
 # target to build an object file
-AComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/AComponent.cpp.o
-.PHONY : AComponent.cpp.o
+src/AComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/AComponent.cpp.o
+.PHONY : src/AComponent.cpp.o
 
-AComponent.i: AComponent.cpp.i
-.PHONY : AComponent.i
+src/AComponent.i: src/AComponent.cpp.i
+.PHONY : src/AComponent.i
 
 # target to preprocess a source file
-AComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/AComponent.cpp.i
-.PHONY : AComponent.cpp.i
+src/AComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/AComponent.cpp.i
+.PHONY : src/AComponent.cpp.i
 
-AComponent.s: AComponent.cpp.s
-.PHONY : AComponent.s
+src/AComponent.s: src/AComponent.cpp.s
+.PHONY : src/AComponent.s
 
 # target to generate assembly for a file
-AComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/AComponent.cpp.s
-.PHONY : AComponent.cpp.s
+src/AComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/AComponent.cpp.s
+.PHONY : src/AComponent.cpp.s
 
-ElementaryComponents/AndComponent.o: ElementaryComponents/AndComponent.cpp.o
-.PHONY : ElementaryComponents/AndComponent.o
+src/ElementaryComponents/AndComponent.o: src/ElementaryComponents/AndComponent.cpp.o
+.PHONY : src/ElementaryComponents/AndComponent.o
 
 # target to build an object file
-ElementaryComponents/AndComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o
-.PHONY : ElementaryComponents/AndComponent.cpp.o
+src/ElementaryComponents/AndComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o
+.PHONY : src/ElementaryComponents/AndComponent.cpp.o
 
-ElementaryComponents/AndComponent.i: ElementaryComponents/AndComponent.cpp.i
-.PHONY : ElementaryComponents/AndComponent.i
+src/ElementaryComponents/AndComponent.i: src/ElementaryComponents/AndComponent.cpp.i
+.PHONY : src/ElementaryComponents/AndComponent.i
 
 # target to preprocess a source file
-ElementaryComponents/AndComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.i
-.PHONY : ElementaryComponents/AndComponent.cpp.i
+src/ElementaryComponents/AndComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.i
+.PHONY : src/ElementaryComponents/AndComponent.cpp.i
 
-ElementaryComponents/AndComponent.s: ElementaryComponents/AndComponent.cpp.s
-.PHONY : ElementaryComponents/AndComponent.s
+src/ElementaryComponents/AndComponent.s: src/ElementaryComponents/AndComponent.cpp.s
+.PHONY : src/ElementaryComponents/AndComponent.s
 
 # target to generate assembly for a file
-ElementaryComponents/AndComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.s
-.PHONY : ElementaryComponents/AndComponent.cpp.s
+src/ElementaryComponents/AndComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.s
+.PHONY : src/ElementaryComponents/AndComponent.cpp.s
 
-ElementaryComponents/NotComponent.o: ElementaryComponents/NotComponent.cpp.o
-.PHONY : ElementaryComponents/NotComponent.o
+src/ElementaryComponents/NotComponent.o: src/ElementaryComponents/NotComponent.cpp.o
+.PHONY : src/ElementaryComponents/NotComponent.o
 
 # target to build an object file
-ElementaryComponents/NotComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o
-.PHONY : ElementaryComponents/NotComponent.cpp.o
+src/ElementaryComponents/NotComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o
+.PHONY : src/ElementaryComponents/NotComponent.cpp.o
 
-ElementaryComponents/NotComponent.i: ElementaryComponents/NotComponent.cpp.i
-.PHONY : ElementaryComponents/NotComponent.i
+src/ElementaryComponents/NotComponent.i: src/ElementaryComponents/NotComponent.cpp.i
+.PHONY : src/ElementaryComponents/NotComponent.i
 
 # target to preprocess a source file
-ElementaryComponents/NotComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.i
-.PHONY : ElementaryComponents/NotComponent.cpp.i
+src/ElementaryComponents/NotComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.i
+.PHONY : src/ElementaryComponents/NotComponent.cpp.i
 
-ElementaryComponents/NotComponent.s: ElementaryComponents/NotComponent.cpp.s
-.PHONY : ElementaryComponents/NotComponent.s
+src/ElementaryComponents/NotComponent.s: src/ElementaryComponents/NotComponent.cpp.s
+.PHONY : src/ElementaryComponents/NotComponent.s
 
 # target to generate assembly for a file
-ElementaryComponents/NotComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.s
-.PHONY : ElementaryComponents/NotComponent.cpp.s
+src/ElementaryComponents/NotComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.s
+.PHONY : src/ElementaryComponents/NotComponent.cpp.s
 
-ElementaryComponents/OrComponent.o: ElementaryComponents/OrComponent.cpp.o
-.PHONY : ElementaryComponents/OrComponent.o
+src/ElementaryComponents/OrComponent.o: src/ElementaryComponents/OrComponent.cpp.o
+.PHONY : src/ElementaryComponents/OrComponent.o
 
 # target to build an object file
-ElementaryComponents/OrComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o
-.PHONY : ElementaryComponents/OrComponent.cpp.o
+src/ElementaryComponents/OrComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o
+.PHONY : src/ElementaryComponents/OrComponent.cpp.o
 
-ElementaryComponents/OrComponent.i: ElementaryComponents/OrComponent.cpp.i
-.PHONY : ElementaryComponents/OrComponent.i
+src/ElementaryComponents/OrComponent.i: src/ElementaryComponents/OrComponent.cpp.i
+.PHONY : src/ElementaryComponents/OrComponent.i
 
 # target to preprocess a source file
-ElementaryComponents/OrComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.i
-.PHONY : ElementaryComponents/OrComponent.cpp.i
+src/ElementaryComponents/OrComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.i
+.PHONY : src/ElementaryComponents/OrComponent.cpp.i
 
-ElementaryComponents/OrComponent.s: ElementaryComponents/OrComponent.cpp.s
-.PHONY : ElementaryComponents/OrComponent.s
+src/ElementaryComponents/OrComponent.s: src/ElementaryComponents/OrComponent.cpp.s
+.PHONY : src/ElementaryComponents/OrComponent.s
 
 # target to generate assembly for a file
-ElementaryComponents/OrComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.s
-.PHONY : ElementaryComponents/OrComponent.cpp.s
+src/ElementaryComponents/OrComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.s
+.PHONY : src/ElementaryComponents/OrComponent.cpp.s
 
-SpecialComponents/FalseComponent.o: SpecialComponents/FalseComponent.cpp.o
-.PHONY : SpecialComponents/FalseComponent.o
+src/SpecialComponents/FalseComponent.o: src/SpecialComponents/FalseComponent.cpp.o
+.PHONY : src/SpecialComponents/FalseComponent.o
 
 # target to build an object file
-SpecialComponents/FalseComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o
-.PHONY : SpecialComponents/FalseComponent.cpp.o
+src/SpecialComponents/FalseComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o
+.PHONY : src/SpecialComponents/FalseComponent.cpp.o
 
-SpecialComponents/FalseComponent.i: SpecialComponents/FalseComponent.cpp.i
-.PHONY : SpecialComponents/FalseComponent.i
+src/SpecialComponents/FalseComponent.i: src/SpecialComponents/FalseComponent.cpp.i
+.PHONY : src/SpecialComponents/FalseComponent.i
 
 # target to preprocess a source file
-SpecialComponents/FalseComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.i
-.PHONY : SpecialComponents/FalseComponent.cpp.i
+src/SpecialComponents/FalseComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.i
+.PHONY : src/SpecialComponents/FalseComponent.cpp.i
 
-SpecialComponents/FalseComponent.s: SpecialComponents/FalseComponent.cpp.s
-.PHONY : SpecialComponents/FalseComponent.s
+src/SpecialComponents/FalseComponent.s: src/SpecialComponents/FalseComponent.cpp.s
+.PHONY : src/SpecialComponents/FalseComponent.s
 
 # target to generate assembly for a file
-SpecialComponents/FalseComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.s
-.PHONY : SpecialComponents/FalseComponent.cpp.s
+src/SpecialComponents/FalseComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.s
+.PHONY : src/SpecialComponents/FalseComponent.cpp.s
 
-SpecialComponents/TrueComponent.o: SpecialComponents/TrueComponent.cpp.o
-.PHONY : SpecialComponents/TrueComponent.o
+src/SpecialComponents/TrueComponent.o: src/SpecialComponents/TrueComponent.cpp.o
+.PHONY : src/SpecialComponents/TrueComponent.o
 
 # target to build an object file
-SpecialComponents/TrueComponent.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o
-.PHONY : SpecialComponents/TrueComponent.cpp.o
+src/SpecialComponents/TrueComponent.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o
+.PHONY : src/SpecialComponents/TrueComponent.cpp.o
 
-SpecialComponents/TrueComponent.i: SpecialComponents/TrueComponent.cpp.i
-.PHONY : SpecialComponents/TrueComponent.i
+src/SpecialComponents/TrueComponent.i: src/SpecialComponents/TrueComponent.cpp.i
+.PHONY : src/SpecialComponents/TrueComponent.i
 
 # target to preprocess a source file
-SpecialComponents/TrueComponent.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.i
-.PHONY : SpecialComponents/TrueComponent.cpp.i
+src/SpecialComponents/TrueComponent.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.i
+.PHONY : src/SpecialComponents/TrueComponent.cpp.i
 
-SpecialComponents/TrueComponent.s: SpecialComponents/TrueComponent.cpp.s
-.PHONY : SpecialComponents/TrueComponent.s
+src/SpecialComponents/TrueComponent.s: src/SpecialComponents/TrueComponent.cpp.s
+.PHONY : src/SpecialComponents/TrueComponent.s
 
 # target to generate assembly for a file
-SpecialComponents/TrueComponent.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.s
-.PHONY : SpecialComponents/TrueComponent.cpp.s
+src/SpecialComponents/TrueComponent.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyTests.dir/build.make CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.s
+.PHONY : src/SpecialComponents/TrueComponent.cpp.s
 
 tests/test_addition.o: tests/test_addition.cpp.o
 .PHONY : tests/test_addition.o
@@ -317,24 +317,24 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... test"
 	@echo "... MyTests"
-	@echo "... AComponent.o"
-	@echo "... AComponent.i"
-	@echo "... AComponent.s"
-	@echo "... ElementaryComponents/AndComponent.o"
-	@echo "... ElementaryComponents/AndComponent.i"
-	@echo "... ElementaryComponents/AndComponent.s"
-	@echo "... ElementaryComponents/NotComponent.o"
-	@echo "... ElementaryComponents/NotComponent.i"
-	@echo "... ElementaryComponents/NotComponent.s"
-	@echo "... ElementaryComponents/OrComponent.o"
-	@echo "... ElementaryComponents/OrComponent.i"
-	@echo "... ElementaryComponents/OrComponent.s"
-	@echo "... SpecialComponents/FalseComponent.o"
-	@echo "... SpecialComponents/FalseComponent.i"
-	@echo "... SpecialComponents/FalseComponent.s"
-	@echo "... SpecialComponents/TrueComponent.o"
-	@echo "... SpecialComponents/TrueComponent.i"
-	@echo "... SpecialComponents/TrueComponent.s"
+	@echo "... src/AComponent.o"
+	@echo "... src/AComponent.i"
+	@echo "... src/AComponent.s"
+	@echo "... src/ElementaryComponents/AndComponent.o"
+	@echo "... src/ElementaryComponents/AndComponent.i"
+	@echo "... src/ElementaryComponents/AndComponent.s"
+	@echo "... src/ElementaryComponents/NotComponent.o"
+	@echo "... src/ElementaryComponents/NotComponent.i"
+	@echo "... src/ElementaryComponents/NotComponent.s"
+	@echo "... src/ElementaryComponents/OrComponent.o"
+	@echo "... src/ElementaryComponents/OrComponent.i"
+	@echo "... src/ElementaryComponents/OrComponent.s"
+	@echo "... src/SpecialComponents/FalseComponent.o"
+	@echo "... src/SpecialComponents/FalseComponent.i"
+	@echo "... src/SpecialComponents/FalseComponent.s"
+	@echo "... src/SpecialComponents/TrueComponent.o"
+	@echo "... src/SpecialComponents/TrueComponent.i"
+	@echo "... src/SpecialComponents/TrueComponent.s"
 	@echo "... tests/test_addition.o"
 	@echo "... tests/test_addition.i"
 	@echo "... tests/test_addition.s"

@@ -5,12 +5,12 @@
 ** Main.cpp
 */
 
-#include "IComponent.hpp"
-#include "AComponent.hpp"
-#include "SpecialComponents/FalseComponent.hpp"
-#include "SpecialComponents/TrueComponent.hpp"
-#include "ElementaryComponents/AndComponent.hpp"
-#include "ElementaryComponents/NotComponent.hpp"
+#include "src/IComponent.hpp"
+// #include "src/AComponent.hpp"
+// #include "src/SpecialComponents/FalseComponent.hpp"
+// #include "src/SpecialComponents/TrueComponent.hpp"
+// #include "src/ElementaryComponents/AndComponent.hpp"
+// #include "src/ElementaryComponents/NotComponent.hpp"
 
 #include "src/Parsing.hpp"
 

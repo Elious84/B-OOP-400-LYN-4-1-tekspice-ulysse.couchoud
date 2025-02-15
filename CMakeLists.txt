@@ -8,12 +8,12 @@ include_directories(${GTEST_INCLUDE_DIRS})
 
 add_executable(MyTests
     tests/test_addition.cpp
-    AComponent.cpp
-    ElementaryComponents/AndComponent.cpp
-    SpecialComponents/FalseComponent.cpp
-    SpecialComponents/TrueComponent.cpp
-    ElementaryComponents/NotComponent.cpp
-    ElementaryComponents/OrComponent.cpp
+    src/AComponent.cpp
+    src/ElementaryComponents/AndComponent.cpp
+    src/SpecialComponents/FalseComponent.cpp
+    src/SpecialComponents/TrueComponent.cpp
+    src/ElementaryComponents/NotComponent.cpp
+    src/ElementaryComponents/OrComponent.cpp
 )
 
 target_link_libraries(MyTests GTest::GTest GTest::Main)

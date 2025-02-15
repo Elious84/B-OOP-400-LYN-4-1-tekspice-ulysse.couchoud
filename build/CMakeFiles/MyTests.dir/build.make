@@ -83,110 +83,110 @@ CMakeFiles/MyTests.dir/tests/test_addition.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/tests/test_addition.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/tests/test_addition.cpp -o CMakeFiles/MyTests.dir/tests/test_addition.cpp.s
 
-CMakeFiles/MyTests.dir/AComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/AComponent.cpp.o: ../AComponent.cpp
-CMakeFiles/MyTests.dir/AComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/MyTests.dir/AComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/AComponent.cpp.o -MF CMakeFiles/MyTests.dir/AComponent.cpp.o.d -o CMakeFiles/MyTests.dir/AComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/AComponent.cpp
+CMakeFiles/MyTests.dir/src/AComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/AComponent.cpp.o: ../src/AComponent.cpp
+CMakeFiles/MyTests.dir/src/AComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/MyTests.dir/src/AComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/AComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/AComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/AComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/AComponent.cpp
 
-CMakeFiles/MyTests.dir/AComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/AComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/AComponent.cpp > CMakeFiles/MyTests.dir/AComponent.cpp.i
+CMakeFiles/MyTests.dir/src/AComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/AComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/AComponent.cpp > CMakeFiles/MyTests.dir/src/AComponent.cpp.i
 
-CMakeFiles/MyTests.dir/AComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/AComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/AComponent.cpp -o CMakeFiles/MyTests.dir/AComponent.cpp.s
+CMakeFiles/MyTests.dir/src/AComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/AComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/AComponent.cpp -o CMakeFiles/MyTests.dir/src/AComponent.cpp.s
 
-CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o: ../ElementaryComponents/AndComponent.cpp
-CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o -MF CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o.d -o CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/AndComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o: ../src/ElementaryComponents/AndComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/AndComponent.cpp
 
-CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/AndComponent.cpp > CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.i
+CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/AndComponent.cpp > CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.i
 
-CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/AndComponent.cpp -o CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.s
+CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/AndComponent.cpp -o CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.s
 
-CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o: ../SpecialComponents/FalseComponent.cpp
-CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o -MF CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o.d -o CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/FalseComponent.cpp
+CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o: ../src/SpecialComponents/FalseComponent.cpp
+CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/FalseComponent.cpp
 
-CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/FalseComponent.cpp > CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.i
+CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/FalseComponent.cpp > CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.i
 
-CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/FalseComponent.cpp -o CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.s
+CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/FalseComponent.cpp -o CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.s
 
-CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o: ../SpecialComponents/TrueComponent.cpp
-CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o -MF CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o.d -o CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/TrueComponent.cpp
+CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o: ../src/SpecialComponents/TrueComponent.cpp
+CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/TrueComponent.cpp
 
-CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/TrueComponent.cpp > CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.i
+CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/TrueComponent.cpp > CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.i
 
-CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/SpecialComponents/TrueComponent.cpp -o CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.s
+CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/SpecialComponents/TrueComponent.cpp -o CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.s
 
-CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o: ../ElementaryComponents/NotComponent.cpp
-CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o -MF CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o.d -o CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/NotComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o: ../src/ElementaryComponents/NotComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/NotComponent.cpp
 
-CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/NotComponent.cpp > CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.i
+CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/NotComponent.cpp > CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.i
 
-CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/NotComponent.cpp -o CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.s
+CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/NotComponent.cpp -o CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.s
 
-CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
-CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o: ../ElementaryComponents/OrComponent.cpp
-CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o -MF CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o.d -o CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/OrComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o: CMakeFiles/MyTests.dir/flags.make
+CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o: ../src/ElementaryComponents/OrComponent.cpp
+CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o: CMakeFiles/MyTests.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o -MF CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o.d -o CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o -c /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/OrComponent.cpp
 
-CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/OrComponent.cpp > CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.i
+CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/OrComponent.cpp > CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.i
 
-CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/ElementaryComponents/OrComponent.cpp -o CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.s
+CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/ulysse/directory/B-OOP-400-LYN-4-1-tekspice-ulysse.couchoud/src/ElementaryComponents/OrComponent.cpp -o CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.s
 
 # Object files for target MyTests
 MyTests_OBJECTS = \
 "CMakeFiles/MyTests.dir/tests/test_addition.cpp.o" \
-"CMakeFiles/MyTests.dir/AComponent.cpp.o" \
-"CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o" \
-"CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o" \
-"CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o" \
-"CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o" \
-"CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o"
+"CMakeFiles/MyTests.dir/src/AComponent.cpp.o" \
+"CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o" \
+"CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o" \
+"CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o" \
+"CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o" \
+"CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o"
 
 # External object files for target MyTests
 MyTests_EXTERNAL_OBJECTS =
 
 MyTests: CMakeFiles/MyTests.dir/tests/test_addition.cpp.o
-MyTests: CMakeFiles/MyTests.dir/AComponent.cpp.o
-MyTests: CMakeFiles/MyTests.dir/ElementaryComponents/AndComponent.cpp.o
-MyTests: CMakeFiles/MyTests.dir/SpecialComponents/FalseComponent.cpp.o
-MyTests: CMakeFiles/MyTests.dir/SpecialComponents/TrueComponent.cpp.o
-MyTests: CMakeFiles/MyTests.dir/ElementaryComponents/NotComponent.cpp.o
-MyTests: CMakeFiles/MyTests.dir/ElementaryComponents/OrComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/AComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/ElementaryComponents/AndComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/SpecialComponents/FalseComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/SpecialComponents/TrueComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/ElementaryComponents/NotComponent.cpp.o
+MyTests: CMakeFiles/MyTests.dir/src/ElementaryComponents/OrComponent.cpp.o
 MyTests: CMakeFiles/MyTests.dir/build.make
 MyTests: /usr/lib/x86_64-linux-gnu/libgtest_main.a
 MyTests: /usr/lib/x86_64-linux-gnu/libgtest.a
