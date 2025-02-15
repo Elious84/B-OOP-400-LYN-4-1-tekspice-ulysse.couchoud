@@ -8,7 +8,8 @@
 #pragma once
 #include <iostream>
 #include <memory>
-
+#include <map>
+#include <exception>
 namespace nts {
     enum Tristate {
         Undefined = (-true),
@@ -22,6 +23,8 @@ namespace nts {
             virtual nts::Tristate compute(std::size_t pin) = 0;
             virtual void setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin) = 0;
             virtual Tristate getLink(std::size_t pin) const = 0;
+            virtual void setLinkOther(std::size_t pin, nts::IComponent &other, std::size_t otherPin) = 0;
+            virtual std::size_t getMaxPin() const = 0;
         protected:
         private:
     };

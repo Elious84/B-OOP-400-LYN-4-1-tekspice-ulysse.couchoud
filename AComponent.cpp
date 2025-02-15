@@ -19,10 +19,20 @@ void nts::AComponent::simulate(std::size_t)
 {
 }
 
+std::size_t nts::AComponent::getMaxPin() const {
+    return this->_maxPin;
+}
+
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
 {
-    if (_maxPin < pin)
-        exit(84);
+    if ((this->_maxPin < pin || pin <= 0) || (other.getMaxPin() < otherPin))
+        throw nts::AComponent::Error("ERROR: You can't set this link");
+    _link[pin] = std::make_pair(&other, otherPin);
+    other.setLinkOther(otherPin, *this, pin);
+}
+
+void nts::AComponent::setLinkOther(std::size_t pin, nts::IComponent &other, std::size_t otherPin)
+{
     _link[pin] = std::make_pair(&other, otherPin);
 }
 
@@ -31,11 +41,23 @@ nts::Tristate nts::AComponent::getLink(std::size_t pin) const
     auto pos = _link.find(pin);
 
     if (_maxPin < pin)
-        exit(84);
+        throw nts::AComponent::Error("ERROR: The pin is too unavailable");
     if (pos == _link.end())
-        return Undefined;
+        return nts::Tristate::Undefined;
     IComponent *linkedComponent = pos->second.first;
     std::size_t linkedPin = pos->second.second;
 
     return linkedComponent->compute(linkedPin);
+}
+
+nts::AComponent::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
+{
+}
+
+nts::AComponent::Error::~Error()
+{
+}
+
+const char *nts::AComponent::Error::what() const noexcept {
+    return _errorMsg.c_str();
 }

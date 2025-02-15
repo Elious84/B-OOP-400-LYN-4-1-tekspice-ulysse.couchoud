@@ -19,6 +19,6 @@ nts::TrueComponent::~TrueComponent()
 nts::Tristate nts::TrueComponent::compute(std::size_t pin)
 {
     if (pin != 1)
-        exit(84);
+        throw nts::AComponent::Error("ERROR: The pin should be the output");
     return nts::Tristate::True;
 }
