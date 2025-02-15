@@ -12,6 +12,8 @@
 #include "ElementaryComponents/AndComponent.hpp"
 #include "ElementaryComponents/NotComponent.hpp"
 
+#include "src/Parsing.hpp"
+
 std::ostream &operator<<(std::ostream & s, nts::Tristate v)
 {
     switch(v) {
@@ -28,15 +30,8 @@ std::ostream &operator<<(std::ostream & s, nts::Tristate v)
     return s;
 }
 
-int main ( void )
+int main (int argc, char **argv)
 {
-    std ::unique_ptr <nts::IComponent> gate = std::make_unique <nts::AndComponent> ();
-    
-    std::unique_ptr <nts::IComponent> input1 = std::make_unique <nts::FalseComponent> ();
-    std::unique_ptr <nts::IComponent> input2 = std::make_unique <nts::TrueComponent> ();
-    gate->setLink(1, *input1, 1);
-    std::cout << gate->getLink(1) << std::endl;
-    std::cout << gate->getLink(2) << std::endl;
-    gate->setLink(2, *input2, 1);
-    std::cout << gate->getLink(2) << std::endl;
+    Parsing parsing(argc, argv);
+    parsing.OpenFile();
 }

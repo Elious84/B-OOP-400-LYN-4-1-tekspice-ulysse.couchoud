@@ -6,10 +6,7 @@
 */
 
 #pragma once
-#include <iostream>
-#include <memory>
-#include <map>
-#include <exception>
+#include "include/Include.hpp"
 namespace nts {
     enum Tristate {
         Undefined = (-true),

@@ -15,6 +15,7 @@ SRC = ./Main.cpp\
 	./ElementaryComponents/NotComponent.cpp \
 	./ElementaryComponents/OrComponent.cpp \
 	./ElementaryComponents/XorComponent.cpp \
+	./src/Parsing.cpp \
 	./AComponent.cpp\
 	./Circuit.cpp\
 
