@@ -26,13 +26,13 @@ namespace nts {
             void setLinkOther(std::size_t pin, nts::IComponent &other, std::size_t otherPin);
 
             class Error : public std::exception {
-            public:
-                Error(std::string errorMsg);
-                ~Error();
-                void setError(std::string errorMsg);
-                virtual const char *what() const noexcept;
-            private:
-                std::string _errorMsg;
+                public:
+                    Error(std::string errorMsg);
+                    ~Error();
+                    void setError(std::string errorMsg);
+                    virtual const char *what() const noexcept;
+                private:
+                    std::string _errorMsg;
         };
         protected:
             std::size_t _pin;

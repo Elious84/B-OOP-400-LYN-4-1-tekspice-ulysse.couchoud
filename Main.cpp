@@ -33,5 +33,10 @@ std::ostream &operator<<(std::ostream & s, nts::Tristate v)
 int main (int argc, char **argv)
 {
     Parsing parsing(argc, argv);
-    parsing.OpenFile();
+    try{
+        parsing.OpenFile();
+    } catch(const Parsing::Error &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
 }
