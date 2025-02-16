@@ -1,6 +1,10 @@
+# Basic wire, direct link clock to output.
+#
+# CLOCK ---> OUTPUT
+
 .chipsets:
-input   i
-output  o
+clock cl
+output out
 
 .links:
-a:1     o:1
+cl:1 out:1

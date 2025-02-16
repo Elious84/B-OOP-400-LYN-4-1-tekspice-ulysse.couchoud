@@ -24,7 +24,9 @@ void Parsing::OpenFile()
     std::ifstream myfile (_argv[1]);
     std::string myline;
     if (myfile.is_open()){
-        std::getline(myfile, myline);
+        for (; std::getline(myfile, myline) && myline[0] == '#';);
+        if (myline.empty())
+            std::getline(myfile, myline);
         if (strcmp(myline.c_str(), ".chipsets:"))
             throw Parsing::Error("ERROR: No .chipsets in file");
         this->ChipsetParse(myfile, myline);
@@ -48,6 +50,8 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
         for (; myline[pos] == ' '; pos++){
         }
         for (; pos < myline.length(); pos++){
+            if (myline[pos] == '#' || myline[pos] == ' ')
+                break;
             name += myline[pos];
         }
 
