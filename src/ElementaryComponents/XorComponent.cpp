@@ -22,7 +22,7 @@ nts::Tristate nts::XorComponent::compute(std::size_t pin)
         throw nts::AComponent::Error("XOR ERROR: The pin should be the output");
 
     nts::Tristate pin1 = this->getLink(1);
-    nts::Tristate pin2 = this->getLink(1);
+    nts::Tristate pin2 = this->getLink(2);
 
     if ((pin1 == True && pin2 == False) || (pin1 == False && pin2 == True)){
         return nts::Tristate::True;

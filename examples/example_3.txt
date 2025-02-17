@@ -1,12 +1,16 @@
-# Basic NOT logic gate
+# Basic XOR logic gate
 #
-# in -1-|>o-2- out
+# in_1  -1-+---\
+#          |xor |-3- out
+# in_2  -2-+---/
 
 .chipsets:
-input in
+input in_1
+input in_2
 output out
-not gate
+xor gate
 
 .links:
-in:1 gate:1
-out:1 gate:2
+in_1:1 gate:1
+in_2:1 gate:2
+out:1 gate:3
