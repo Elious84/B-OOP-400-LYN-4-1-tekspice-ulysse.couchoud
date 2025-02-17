@@ -15,7 +15,7 @@ int main (int argc, char **argv)
         Parsing parsing(argc, argv);
         parsing.OpenFile();
         parsing.loop();
-    } catch(const Parsing::Error &e) {
+    } catch(const Circuit::Error &e) {
         std::cerr << e.what() << std::endl;
         return 84;
     }

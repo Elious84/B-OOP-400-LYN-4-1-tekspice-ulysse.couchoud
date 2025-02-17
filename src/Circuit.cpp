@@ -64,11 +64,19 @@ void Circuit::loop()
     std::cout << "> ";
     for (std::string my_line; std::getline(std::cin, my_line); ){
         if (my_line == "display"){
-            display();
+            try {
+                display();
+            } catch(const Circuit::Error &e) {
+                std::cerr << e.what() << std::endl;
+            }
         } else if (my_line == "exit"){
             exit(0);
         } else {
-            setValue(my_line);
+            try {
+                setValue(my_line);
+            } catch(const Circuit::Error &e) {
+                std::cerr << e.what() << std::endl;
+            }
         }
         std::cout << "> ";
     }
