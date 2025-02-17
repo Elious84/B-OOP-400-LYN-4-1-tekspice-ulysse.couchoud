@@ -23,6 +23,8 @@ namespace nts {
 
             std::string getComponentName() const;
 
+            void setStatus(nts::Tristate statut);
+
             class Error : public std::exception {
                 public:
                     Error(std::string errorMsg);

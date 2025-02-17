@@ -120,11 +120,3 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
         // std::cout << " " << component2 << std::endl;
     }
 }
-
-Parsing::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
-{
-}
-
-const char *Parsing::Error::what() const noexcept {
-    return _errorMsg.c_str();
-}

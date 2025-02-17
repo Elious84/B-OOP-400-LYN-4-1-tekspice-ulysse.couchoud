@@ -32,15 +32,43 @@ void Circuit::display()
     _tick += 1;
 }
 
+void Circuit::setValue(std::string myline)
+{
+    std::size_t pos = 0;
+    std::string name = "";
+    nts::Tristate newState;
+
+    for (; myline[pos] != '='; pos++){
+        name += myline[pos];
+    }
+    pos += 1;
+    if (myline[pos] == 'U')
+        newState = nts::Tristate::Undefined;
+    else if (myline[pos] == '0')
+        newState = nts::Tristate::False;
+    else if (myline[pos] == '1')
+        newState = nts::Tristate::True;
+    else 
+        throw Circuit::Error("ERROR: No correct state found");
+    auto find = this->_chipset.find(name);
+    if (find == this->_chipset.end())
+        throw Circuit::Error("ERROR: Unknow component name '" + name + "'");
+    if (find->second->getComponentName() == "input" || find->second->getComponentName() == "clock")
+        find->second->setStatus(newState);
+    else
+        throw Circuit::Error("ERROR: Component must be an valid input");
+}
+
 void Circuit::loop()
 {
     std::cout << "> ";
     for (std::string my_line; std::getline(std::cin, my_line); ){
         if (my_line == "display"){
             display();
-        }
-        if (my_line == "exit"){
+        } else if (my_line == "exit"){
             exit(0);
+        } else {
+            setValue(my_line);
         }
         std::cout << "> ";
     }
@@ -60,4 +88,12 @@ std::ostream &operator<<(std::ostream & s, nts::Tristate v)
             break;
     };
     return s;
+}
+
+Circuit::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
+{
+}
+
+const char *Circuit::Error::what() const noexcept {
+    return _errorMsg.c_str();
 }

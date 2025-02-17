@@ -24,8 +24,3 @@ nts::Tristate nts::InputComponent::compute(std::size_t pin)
         throw nts::AComponent::Error("TRUE ERROR: The pin should be the output");
     return this->_state;
 }
-
-void nts::InputComponent::setStatus(nts::Tristate statut)
-{
-    this->_state = statut;
-}

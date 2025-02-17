@@ -15,6 +15,16 @@ class Circuit {
         ~Circuit();
         void loop();
         void display();
+        void setValue(std::string myline);
+        class Error : public std::exception {
+            public:
+                Error(std::string errorMsg);
+                ~Error() noexcept = default;
+                void setError(std::string errorMsg);
+                virtual const char *what() const noexcept override;
+            private:
+                std::string _errorMsg;
+        };
     protected:
         std::map<std::string, nts::IComponent *> _chipset;
     private:

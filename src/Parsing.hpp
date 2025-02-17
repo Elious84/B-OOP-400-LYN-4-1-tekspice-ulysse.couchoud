@@ -19,15 +19,6 @@ class Parsing : public Circuit {
         void ChipsetParse(std::ifstream &myfile, std::string myline);
         void LinkParse(std::ifstream &myfile, std::string myline);
         nts::IComponent *FindComponent(std::string component);
-        class Error : public std::exception {
-            public:
-                Error(std::string errorMsg);
-                ~Error() noexcept = default;
-                void setError(std::string errorMsg);
-                virtual const char *what() const noexcept override;
-            private:
-                std::string _errorMsg;
-        };
     protected:
     private:
         int _argc;

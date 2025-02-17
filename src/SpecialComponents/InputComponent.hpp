@@ -14,7 +14,6 @@ namespace nts {
             InputComponent();
             ~InputComponent();
             virtual nts::Tristate compute(std::size_t pin) override;
-            void setStatus(nts::Tristate statut);
         protected:
         private:
     };

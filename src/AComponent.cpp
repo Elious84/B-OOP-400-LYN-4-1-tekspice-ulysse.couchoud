@@ -55,6 +55,11 @@ std::string nts::AComponent::getComponentName() const
     return this->_componentName;
 }
 
+void nts::AComponent::setStatus(nts::Tristate statut)
+{
+    this->_state = statut;
+}
+
 nts::AComponent::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
 {
 }
