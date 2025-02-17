@@ -41,7 +41,7 @@ nts::Tristate nts::AComponent::getLink(std::size_t pin) const
     auto pos = _link.find(pin);
 
     if (_maxPin < pin)
-        throw nts::AComponent::Error("ERROR: The pin is too unavailable");
+        throw nts::AComponent::Error("ERROR: The pin is unavailable");
     if (pos == _link.end())
         return nts::Tristate::Undefined;
     IComponent *linkedComponent = pos->second.first;

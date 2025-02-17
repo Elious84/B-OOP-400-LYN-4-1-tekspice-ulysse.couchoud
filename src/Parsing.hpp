@@ -6,21 +6,25 @@
 */
 
 #include "../include/Include.hpp"
+#include "IComponent.hpp"
+#include "Circuit.hpp"
+#include <vector>
 #pragma once
 
-class Parsing {
+class Parsing : public Circuit {
     public:
         Parsing(int argc, char **argv);
         ~Parsing();
         void OpenFile();
         void ChipsetParse(std::ifstream &myfile, std::string myline);
         void LinkParse(std::ifstream &myfile, std::string myline);
+        nts::IComponent *FindComponent(std::string component);
         class Error : public std::exception {
             public:
                 Error(std::string errorMsg);
-                ~Error();
+                ~Error() noexcept = default;
                 void setError(std::string errorMsg);
-                virtual const char *what() const noexcept;
+                virtual const char *what() const noexcept override;
             private:
                 std::string _errorMsg;
         };
@@ -28,6 +32,4 @@ class Parsing {
     private:
         int _argc;
         char **_argv;
-        std::map<std::string, std::string> _chipset;
-        std::map<std::string, std::string> _link;
 };

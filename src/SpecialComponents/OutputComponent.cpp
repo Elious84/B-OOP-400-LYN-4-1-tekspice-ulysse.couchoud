@@ -21,7 +21,7 @@ nts::Tristate nts::OutputComponent::compute(std::size_t pin)
 {
     if (pin != 1)
         throw nts::AComponent::Error("TRUE ERROR: The pin should be the output");
-    return getLink(pin);
+    return this->_state;
 }
 
 void nts::OutputComponent::setStatus(nts::Tristate statut)

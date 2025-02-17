@@ -6,6 +6,9 @@
 */
 
 #include "Parsing.hpp"
+#include "SpecialComponents/InputComponent.hpp"
+#include "SpecialComponents/OutputComponent.hpp"
+#include "ElementaryComponents/AndComponent.hpp"
 #include <cstring>
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
@@ -37,6 +40,17 @@ void Parsing::OpenFile()
     }
 }
 
+nts::IComponent *Parsing::FindComponent(std::string component)
+{
+    if (component =="input")
+        return new nts::InputComponent();
+    if (component == "output")
+        return new nts::OutputComponent();
+    if (component == "and")
+        return new nts::AndComponent();
+    throw Parsing::Error("ERROR: Unknow component name.");
+}
+
 void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
 {
     for (int i = 0; std::getline(myfile, myline) && !myline.empty(); i++){
@@ -55,11 +69,13 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
             name += myline[pos];
         }
 
+        if (name.empty())
+            throw Parsing::Error("ERROR: Invalid chipset format.");
+
         auto find = this->_chipset.find(name);
         if (find != this->_chipset.end())
             throw Parsing::Error("ERROR: Several components share the same name.");
-
-        this->_chipset[name] = component;
+        this->_chipset[name] = FindComponent(component);
         std::cout << component;
         std::cout << " " << name << std::endl;
     }
@@ -70,28 +86,42 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
     for (int i = 0; std::getline(myfile, myline); i++){
         std::string component1;
         std::string component2;
+
+        std::size_t pin1;
+        std::size_t pin2;
+
         std::size_t pos = 0;
         
-        for (pos = 0; myline[pos] != ' '; pos++){
+        for (pos = 0; myline[pos] != ':'; pos++){
             component1 += myline[pos];
         }
+        pos += 1;
+        pin1 = std::stoi(std::string(1, myline[pos]));
+        pos += 1;
         for (; myline[pos] == ' '; pos++){
         }
-        for (; pos < myline.length(); pos++){
+        for (; myline[pos] != ':'; pos++){
             component2 += myline[pos];
         }
+        pos += 1;
+        pin2 = std::stoi(std::string(1, myline[pos]));
 
-        this->_link[component1] = component2;
+        auto findComp1 = this->_chipset.find(component1);
+        if (findComp1 == this->_chipset.end())
+            throw Parsing::Error("ERROR: Unknow component name '" + component1 + "'");
+
+        auto findComp2 = this->_chipset.find(component2);
+        if (findComp2 == this->_chipset.end())
+            throw Parsing::Error("ERROR: Unknown component name '" + component2 + "'");
+
+        findComp1->second->setLink(pin1, *findComp2->second, pin2);
+
         std::cout << component1;
         std::cout << " " << component2 << std::endl;
     }
 }
 
 Parsing::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
-{
-}
-
-Parsing::Error::~Error()
 {
 }
 

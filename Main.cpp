@@ -6,13 +6,8 @@
 */
 
 #include "src/IComponent.hpp"
-// #include "src/AComponent.hpp"
-// #include "src/SpecialComponents/FalseComponent.hpp"
-// #include "src/SpecialComponents/TrueComponent.hpp"
-// #include "src/ElementaryComponents/AndComponent.hpp"
-// #include "src/ElementaryComponents/NotComponent.hpp"
-
 #include "src/Parsing.hpp"
+#include "src/Circuit.hpp"
 
 std::ostream &operator<<(std::ostream & s, nts::Tristate v)
 {
@@ -32,11 +27,19 @@ std::ostream &operator<<(std::ostream & s, nts::Tristate v)
 
 int main (int argc, char **argv)
 {
-    Parsing parsing(argc, argv);
-    try{
+    try {
+        Parsing parsing(argc, argv);
         parsing.OpenFile();
     } catch(const Parsing::Error &e) {
         std::cerr << e.what() << std::endl;
         return 84;
     }
+    try {
+        Circuit circuit;
+        circuit.loop();
+    } catch(const Parsing::Error &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
+    return 0;
 }
