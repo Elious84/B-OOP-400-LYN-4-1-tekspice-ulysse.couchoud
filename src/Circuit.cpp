@@ -29,7 +29,6 @@ void Circuit::display()
         if (i.second->getComponentName() == "output")
             std::cout << "   " << i.first << ": " << i.second->compute(1) << std::endl;
     }
-    _tick += 1;
 }
 
 void Circuit::setValue(std::string myline)
@@ -50,13 +49,27 @@ void Circuit::setValue(std::string myline)
         newState = nts::Tristate::True;
     else 
         throw Circuit::Error("ERROR: No correct state found");
+
     auto find = this->_chipset.find(name);
     if (find == this->_chipset.end())
         throw Circuit::Error("ERROR: Unknow component name '" + name + "'");
     if (find->second->getComponentName() == "input" || find->second->getComponentName() == "clock")
-        find->second->setStatus(newState);
+        // find->second->setStatus(newState);
+        this->_mapTemp[name] = newState;
     else
         throw Circuit::Error("ERROR: Component must be an valid input");
+}
+
+void Circuit::simulate()
+{
+    _tick += 1;
+    for (auto i : _mapTemp){
+        auto find = this->_chipset.find(i.first);
+        if (find != _chipset.end()) {
+            find->second->setStatus(i.second);
+        }
+    }
+    _mapTemp.clear();
 }
 
 void Circuit::loop()
@@ -71,6 +84,8 @@ void Circuit::loop()
             }
         } else if (my_line == "exit"){
             exit(0);
+        } else if (my_line == "simulate"){
+            simulate();
         } else {
             try {
                 setValue(my_line);

@@ -16,6 +16,7 @@ class Circuit {
         void loop();
         void display();
         void setValue(std::string myline);
+        void simulate();
         class Error : public std::exception {
             public:
                 Error(std::string errorMsg);
@@ -29,6 +30,7 @@ class Circuit {
         std::map<std::string, nts::IComponent *> _chipset;
     private:
         std::size_t _tick;
+        std::map<std::string, nts::Tristate> _mapTemp;
 };
 
 std::ostream &operator<<(std::ostream & s, nts::Tristate v);
