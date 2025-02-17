@@ -6,6 +6,7 @@
 */
 
 #include "src/IComponent.hpp"
+#include "src/AComponent.hpp"
 #include "src/Parsing.hpp"
 #include "src/Circuit.hpp"
 
@@ -15,7 +16,7 @@ int main (int argc, char **argv)
         Parsing parsing(argc, argv);
         parsing.OpenFile();
         parsing.loop();
-    } catch(const Circuit::Error &e) {
+    } catch(const std::exception &e) {
         std::cerr << e.what() << std::endl;
         return 84;
     }

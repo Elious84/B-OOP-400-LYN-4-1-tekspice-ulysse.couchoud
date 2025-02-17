@@ -28,7 +28,7 @@ Parsing::~Parsing()
 void Parsing::OpenFile()
 {
     if (_argc == 1){
-        throw Parsing::Error("ERROR: You need to provide a file");
+        throw Circuit::Error("ERROR: You need to provide a file");
     }
     std::ifstream myfile (_argv[1]);
     std::string myline;
@@ -37,12 +37,12 @@ void Parsing::OpenFile()
         if (myline.empty())
             std::getline(myfile, myline);
         if (strcmp(myline.c_str(), ".chipsets:"))
-            throw Parsing::Error("ERROR: No .chipsets in file");
+            throw Circuit::Error("ERROR: No .chipsets in file");
         this->ChipsetParse(myfile, myline);
         std::getline(myfile, myline);
         this->LinkParse(myfile, myline);
     } else {
-        throw Parsing::Error("ERROR: Unknow component name");
+        throw Circuit::Error("ERROR: Unknow component name");
     }
 }
 
@@ -66,8 +66,7 @@ nts::IComponent *Parsing::FindComponent(std::string component)
         return new nts::OrComponent();
     if (component == "xor")
         return new nts::XorComponent();
-        
-    throw Parsing::Error("ERROR: Unknow component name.");
+    throw Circuit::Error("ERROR: Unknow component name.");
 }
 
 void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
@@ -89,11 +88,11 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
         }
 
         if (name.empty())
-            throw Parsing::Error("ERROR: Invalid chipset format.");
+            throw Circuit::Error("ERROR: Invalid chipset format.");
 
         auto find = this->_chipset.find(name);
         if (find != this->_chipset.end())
-            throw Parsing::Error("ERROR: Several components share the same name.");
+            throw Circuit::Error("ERROR: Several components share the same name.");
         this->_chipset[name] = FindComponent(component);
     }
 }
@@ -125,11 +124,11 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
 
         auto findComp1 = this->_chipset.find(component1);
         if (findComp1 == this->_chipset.end())
-            throw Parsing::Error("ERROR: Unknow component name '" + component1 + "'");
+            throw Circuit::Error("ERROR: Unknow component name '" + component1 + "'");
 
         auto findComp2 = this->_chipset.find(component2);
         if (findComp2 == this->_chipset.end())
-            throw Parsing::Error("ERROR: Unknown component name '" + component2 + "'");
+            throw Circuit::Error("ERROR: Unknown component name '" + component2 + "'");
 
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
     }
