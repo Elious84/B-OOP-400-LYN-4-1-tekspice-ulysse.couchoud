@@ -7,4 +7,4 @@ clock cl
 output out
 
 .links:
-cl:1 out:1
+out:1 cl:1
