@@ -25,5 +25,7 @@ nts::Tristate nts::NotComponent::compute(std::size_t pin)
 
     if (pin1 == False)
         return nts::Tristate::True;
-    return nts::Tristate::False;
+    if (pin1 == True)
+        return nts::Tristate::False;
+    return nts::Tristate::Undefined;
 }
