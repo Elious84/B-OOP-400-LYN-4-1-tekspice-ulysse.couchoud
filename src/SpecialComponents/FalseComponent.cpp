@@ -10,6 +10,7 @@
 nts::FalseComponent::FalseComponent()
 {
     _maxPin = 1;
+    _componentName = "false";
 }
 
 nts::FalseComponent::~FalseComponent()

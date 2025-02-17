@@ -11,6 +11,7 @@ nts::InputComponent::InputComponent()
 {
     _maxPin = 1;
     _state = Tristate::Undefined;
+    _componentName = "input";
 }
 
 nts::InputComponent::~InputComponent()

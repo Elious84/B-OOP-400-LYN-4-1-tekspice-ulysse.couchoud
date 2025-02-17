@@ -19,3 +19,5 @@ class Circuit {
     private:
         std::size_t _tick;
 };
+
+std::ostream &operator<<(std::ostream & s, nts::Tristate v);

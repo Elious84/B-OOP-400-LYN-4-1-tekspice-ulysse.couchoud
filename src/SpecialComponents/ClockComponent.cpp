@@ -11,6 +11,7 @@ nts::ClockComponent::ClockComponent()
 {
     _maxPin = 1;
     _state = Tristate::Undefined;
+    _componentName = "clock";
 }
 
 nts::ClockComponent::~ClockComponent()

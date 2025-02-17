@@ -50,6 +50,11 @@ nts::Tristate nts::AComponent::getLink(std::size_t pin) const
     return linkedComponent->compute(linkedPin);
 }
 
+std::string nts::AComponent::getComponentName() const
+{
+    return this->_componentName;
+}
+
 nts::AComponent::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
 {
 }

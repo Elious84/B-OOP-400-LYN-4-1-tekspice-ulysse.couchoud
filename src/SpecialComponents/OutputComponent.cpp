@@ -11,6 +11,7 @@ nts::OutputComponent::OutputComponent()
 {
     _maxPin = 1;
     _state = Tristate::Undefined;
+    _componentName = "output";
 }
 
 nts::OutputComponent::~OutputComponent()

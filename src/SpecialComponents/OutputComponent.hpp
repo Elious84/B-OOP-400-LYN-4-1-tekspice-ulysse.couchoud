@@ -17,6 +17,5 @@ namespace nts {
             void setStatus(nts::Tristate statut);
         protected:
         private:
-            Tristate _state;
     };
 };

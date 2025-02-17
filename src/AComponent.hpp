@@ -21,6 +21,8 @@ namespace nts {
             std::size_t getMaxPin() const;
             void setLinkOther(std::size_t pin, nts::IComponent &other, std::size_t otherPin);
 
+            std::string getComponentName() const;
+
             class Error : public std::exception {
                 public:
                     Error(std::string errorMsg);
@@ -34,5 +36,7 @@ namespace nts {
             std::size_t _pin;
             std::map<std::size_t, std::pair<IComponent *, std::size_t>> _link;
             std::size_t _maxPin;
+            Tristate _state;
+            std::string _componentName;
     };
 };
