@@ -14,6 +14,7 @@ class Circuit {
         Circuit();
         ~Circuit();
         void loop();
+        void display();
     protected:
         std::map<std::string, nts::IComponent *> _chipset;
     private:

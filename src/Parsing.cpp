@@ -76,8 +76,8 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
         if (find != this->_chipset.end())
             throw Parsing::Error("ERROR: Several components share the same name.");
         this->_chipset[name] = FindComponent(component);
-        std::cout << component;
-        std::cout << " " << name << std::endl;
+        // std::cout << component;
+        // std::cout << " " << name << std::endl;
     }
 }
 
@@ -116,8 +116,8 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
 
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
 
-        std::cout << component1;
-        std::cout << " " << component2 << std::endl;
+        // std::cout << component1;
+        // std::cout << " " << component2 << std::endl;
     }
 }
 
