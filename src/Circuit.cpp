@@ -55,15 +55,15 @@ void Circuit::setValue(std::string myline)
         throw Circuit::Error("ERROR: Unknow component name '" + name + "'");
     if (find->second->getComponentName() == "input")
         this->_mapTemp[name] = newState;
-    if (find->second->getComponentName() == "clock"){
+    else if (find->second->getComponentName() == "clock"){
         if (newState != nts::Tristate::Undefined){
             this->_mapTemp[name] = (newState == nts::Tristate::True) ? nts::Tristate::False : nts::Tristate::True;
             return;
         }
         this->_mapTemp[name] = nts::Tristate::Undefined;
-    }
-    else
+    } else
         throw Circuit::Error("ERROR: Component must be an valid input");
+        
 }
 
 void Circuit::simulate()
