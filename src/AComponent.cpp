@@ -17,6 +17,7 @@ nts::AComponent::~AComponent()
 
 void nts::AComponent::simulate(std::size_t)
 {
+    
 }
 
 std::size_t nts::AComponent::getMaxPin() const {

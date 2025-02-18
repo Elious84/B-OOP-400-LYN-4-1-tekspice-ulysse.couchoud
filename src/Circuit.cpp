@@ -26,8 +26,9 @@ void Circuit::display()
     }
     std::cout << "output(s):" << std::endl;
     for (auto i : this->_chipset){
-        if (i.second->getComponentName() == "output")
+        if (i.second->getComponentName() == "output"){
             std::cout << "   " << i.first << ": " << i.second->getLink(1) << std::endl;
+        }
     }
 }
 
