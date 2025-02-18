@@ -12,3 +12,4 @@
 #include <string>
 #include <utility>
 #include <fstream>
+#include <cstring>

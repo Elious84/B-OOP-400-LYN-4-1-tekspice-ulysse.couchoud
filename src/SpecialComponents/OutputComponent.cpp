@@ -5,7 +5,7 @@
 ** OutputComponent
 */
 
-#include "OutputComponent.hpp"
+#include "../../include/SpecialComponents/OutputComponent.hpp"
 
 nts::OutputComponent::OutputComponent()
 {

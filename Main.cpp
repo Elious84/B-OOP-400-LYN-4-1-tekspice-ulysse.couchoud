@@ -5,10 +5,10 @@
 ** Main.cpp
 */
 
-#include "src/IComponent.hpp"
-#include "src/AComponent.hpp"
-#include "src/Parsing.hpp"
-#include "src/Circuit.hpp"
+#include "include/IComponent.hpp"
+#include "include/AComponent.hpp"
+#include "include/Parsing.hpp"
+#include "include/Circuit.hpp"
 
 int main (int argc, char **argv)
 {

@@ -5,7 +5,7 @@
 ** NotComponent
 */
 
-#include "NotComponent.hpp"
+#include "../../include/ElementaryComponents/NotComponent.hpp"
 
 nts::NotComponent::NotComponent()
 {

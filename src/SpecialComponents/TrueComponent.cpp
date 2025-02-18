@@ -5,7 +5,7 @@
 ** TrueComponent
 */
 
-#include "TrueComponent.hpp"
+#include "../../include/SpecialComponents/TrueComponent.hpp"
 
 nts::TrueComponent::TrueComponent()
 {

@@ -5,7 +5,7 @@
 ** OrComponent
 */
 
-#include "OrComponent.hpp"
+#include "../../include/ElementaryComponents/OrComponent.hpp"
 
 nts::OrComponent::OrComponent()
 {

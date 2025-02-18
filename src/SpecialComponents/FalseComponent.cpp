@@ -5,7 +5,7 @@
 ** FalseComponent
 */
 
-#include "FalseComponent.hpp"
+#include "../../include/SpecialComponents/FalseComponent.hpp"
 
 nts::FalseComponent::FalseComponent()
 {

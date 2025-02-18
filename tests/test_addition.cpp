@@ -6,12 +6,12 @@
 */
 
 #include <gtest/gtest.h>
-#include "../src/IComponent.hpp"
-#include "../src/AComponent.hpp"
-#include "../src/SpecialComponents/FalseComponent.hpp"
-#include "../src/SpecialComponents/TrueComponent.hpp"
-#include "../src/ElementaryComponents/AndComponent.hpp"
-#include "../src/ElementaryComponents/NotComponent.hpp"
+#include "../include/IComponent.hpp"
+#include "../include/AComponent.hpp"
+#include "../include/SpecialComponents/FalseComponent.hpp"
+#include "../include/SpecialComponents/TrueComponent.hpp"
+#include "../include/ElementaryComponents/AndComponent.hpp"
+#include "../include/ElementaryComponents/NotComponent.hpp"
 
 // Test unitaire
 TEST(AndComponent, SetLinkGate) {

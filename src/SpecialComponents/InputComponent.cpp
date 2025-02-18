@@ -5,7 +5,7 @@
 ** InputComponent
 */
 
-#include "InputComponent.hpp"
+#include "../../include/SpecialComponents/InputComponent.hpp"
 
 nts::InputComponent::InputComponent()
 {

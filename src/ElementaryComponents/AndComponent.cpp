@@ -5,7 +5,7 @@
 ** AndComponent
 */
 
-#include "AndComponent.hpp"
+#include "../../include/ElementaryComponents/AndComponent.hpp"
 
 nts::AndComponent::AndComponent()
 {

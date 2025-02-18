@@ -5,7 +5,7 @@
 ** ClockComponent
 */
 
-#include "ClockComponent.hpp"
+#include "../../include/SpecialComponents/ClockComponent.hpp"
 
 nts::ClockComponent::ClockComponent()
 {

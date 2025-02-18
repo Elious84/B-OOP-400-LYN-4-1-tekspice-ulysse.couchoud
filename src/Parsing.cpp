@@ -5,17 +5,17 @@
 ** Parsing
 */
 
-#include "Parsing.hpp"
-#include "SpecialComponents/InputComponent.hpp"
-#include "SpecialComponents/OutputComponent.hpp"
-#include "SpecialComponents/ClockComponent.hpp"
-#include "SpecialComponents/TrueComponent.hpp"
-#include "SpecialComponents/FalseComponent.hpp"
-#include "ElementaryComponents/AndComponent.hpp"
-#include "ElementaryComponents/NotComponent.hpp"
-#include "ElementaryComponents/OrComponent.hpp"
-#include "ElementaryComponents/XorComponent.hpp"
-#include <cstring>
+#include "../include/Include.hpp"
+#include "../include/Parsing.hpp"
+#include "../include/SpecialComponents/InputComponent.hpp"
+#include "../include/SpecialComponents/OutputComponent.hpp"
+#include "../include/SpecialComponents/ClockComponent.hpp"
+#include "../include/SpecialComponents/TrueComponent.hpp"
+#include "../include/SpecialComponents/FalseComponent.hpp"
+#include "../include/ElementaryComponents/AndComponent.hpp"
+#include "../include/ElementaryComponents/NotComponent.hpp"
+#include "../include/ElementaryComponents/OrComponent.hpp"
+#include "../include/ElementaryComponents/XorComponent.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
 {

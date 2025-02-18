@@ -5,7 +5,7 @@
 ** Circuit
 */
 
-#include "Circuit.hpp"
+#include "../include/Circuit.hpp"
 
 Circuit::Circuit() : _tick(0)
 {

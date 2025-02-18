@@ -5,7 +5,7 @@
 ** AComponent
 */
 
-#include "AComponent.hpp"
+#include "../include/AComponent.hpp"
 
 nts::AComponent::AComponent()
 {

@@ -5,7 +5,7 @@
 ** XorComponent
 */
 
-#include "XorComponent.hpp"
+#include "../../include/ElementaryComponents/XorComponent.hpp"
 
 nts::XorComponent::XorComponent()
 {
