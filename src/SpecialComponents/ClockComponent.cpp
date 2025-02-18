@@ -18,6 +18,15 @@ nts::ClockComponent::~ClockComponent()
 {
 }
 
+void nts::ClockComponent::simulate(std::size_t pin)
+{
+    nts::Tristate currentState = compute(pin);
+    if (currentState != nts::Tristate::Undefined){
+        nts::Tristate newState = (currentState == nts::Tristate::True) ? nts::Tristate::False : nts::Tristate::True;
+        this->setStatus(newState);
+    }
+}
+
 nts::Tristate nts::ClockComponent::compute(std::size_t pin)
 {
     if (pin != 1)

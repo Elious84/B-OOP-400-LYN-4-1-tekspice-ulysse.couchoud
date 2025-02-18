@@ -53,8 +53,15 @@ void Circuit::setValue(std::string myline)
     auto find = this->_chipset.find(name);
     if (find == this->_chipset.end())
         throw Circuit::Error("ERROR: Unknow component name '" + name + "'");
-    if (find->second->getComponentName() == "input" || find->second->getComponentName() == "clock")
+    if (find->second->getComponentName() == "input")
         this->_mapTemp[name] = newState;
+    if (find->second->getComponentName() == "clock"){
+        if (newState != nts::Tristate::Undefined){
+            this->_mapTemp[name] = (newState == nts::Tristate::True) ? nts::Tristate::False : nts::Tristate::True;
+            return;
+        }
+        this->_mapTemp[name] = nts::Tristate::Undefined;
+    }
     else
         throw Circuit::Error("ERROR: Component must be an valid input");
 }
@@ -69,19 +76,26 @@ void Circuit::simulate()
         }
     }
     for (auto &i : _chipset){
-        if (i.second->getComponentName() == "clock" && _tick > 1){
-            nts::Tristate currentState = i.second->compute(1);
-            nts::Tristate newState = (currentState == nts::Tristate::True) ? nts::Tristate::False : nts::Tristate::True;
-            i.second->setStatus(newState);
-        }
+        i.second->simulate(1);
     }
     _mapTemp.clear();
 }
+
+// void signalHandler(int signum)
+// {
+//     std::cout << "Interrupt signal (" << signum << ") received.\n";
+
+//    // cleanup and close up stuff here  
+//    // terminate program  
+
+//    exit(signum);  
+// }
 
 void Circuit::loop()
 {
     std::cout << "> ";
     for (std::string my_line; std::getline(std::cin, my_line); ){
+        // std::signal(SIGINT, signalHandler);
         if (my_line == "display"){
             try {
                 display();

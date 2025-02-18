@@ -14,6 +14,7 @@ namespace nts {
             ClockComponent();
             ~ClockComponent();
             virtual nts::Tristate compute(std::size_t pin) override;
+            virtual void simulate(std::size_t pin) override;
             void setStatus(nts::Tristate statut);
         protected:
         private:

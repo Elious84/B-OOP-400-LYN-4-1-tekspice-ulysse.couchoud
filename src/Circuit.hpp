@@ -8,6 +8,7 @@
 #pragma once
 #include "../include/Include.hpp"
 #include "IComponent.hpp"
+#include <csignal>
 
 class Circuit {
     public:
