@@ -24,6 +24,7 @@ void Circuit::display()
         if (i.second->getMaxPin() == 1 && i.second->getComponentName() != "output")
             std::cout << "   " << i.first << ": " << i.second->compute(1) << std::endl;
     }
+
     std::cout << "output(s):" << std::endl;
     for (auto i : this->_chipset){
         if (i.second->getComponentName() == "output"){
