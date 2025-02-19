@@ -15,7 +15,7 @@ int main (int argc, char **argv)
     try {
         Parsing parsing(argc, argv);
         parsing.OpenFile();
-        parsing.loop();
+        parsing.CLI();
     } catch(const std::exception &e) {
         std::cerr << e.what() << std::endl;
         return 84;

@@ -14,10 +14,11 @@ class Circuit {
     public:
         Circuit();
         ~Circuit();
-        void loop();
+        void CLI();
         void display();
         void setValue(std::string myline);
         void simulate();
+        void loop();
         class Error : public std::exception {
             public:
                 Error(std::string errorMsg);

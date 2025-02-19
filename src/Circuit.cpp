@@ -83,21 +83,24 @@ void Circuit::simulate()
     _mapTemp.clear();
 }
 
-// void signalHandler(int signum)
-// {
-//     std::cout << "Interrupt signal (" << signum << ") received.\n";
-
-//    // cleanup and close up stuff here  
-//    // terminate program  
-
-//    exit(signum);  
-// }
+void signalHandler(int)
+{
+   exit(0);  
+}
 
 void Circuit::loop()
 {
+    std::signal(SIGINT, signalHandler);
+    while (1){
+        simulate();
+        display();
+    }
+}
+
+void Circuit::CLI()
+{
     std::cout << "> ";
     for (std::string my_line; std::getline(std::cin, my_line); ){
-        // std::signal(SIGINT, signalHandler);
         if (my_line == "display"){
             try {
                 display();
@@ -108,6 +111,8 @@ void Circuit::loop()
             exit(0);
         } else if (my_line == "simulate"){
             simulate();
+        } else if (my_line == "loop"){
+            loop();
         } else {
             try {
                 setValue(my_line);
