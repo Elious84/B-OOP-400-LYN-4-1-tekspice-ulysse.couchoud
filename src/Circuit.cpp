@@ -90,7 +90,6 @@ void signalHandler(int)
 
 void Circuit::loop()
 {
-    std::signal(SIGINT, signalHandler);
     while (1){
         simulate();
         display();
@@ -100,6 +99,7 @@ void Circuit::loop()
 void Circuit::CLI()
 {
     std::cout << "> ";
+    std::signal(SIGINT, signalHandler);
     for (std::string my_line; std::getline(std::cin, my_line); ){
         if (my_line == "display"){
             try {
