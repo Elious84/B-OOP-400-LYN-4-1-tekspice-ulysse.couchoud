@@ -110,6 +110,8 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
         std::size_t pin2;
 
         std::size_t pos = 0;
+
+        std::string pin;
         
         for (pos = 0; myline[pos] != ':'; pos++){
             component1 += myline[pos];
@@ -123,7 +125,10 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
             component2 += myline[pos];
         }
         pos += 1;
-        pin2 = std::stoi(std::string(1, myline[pos]));
+        for (; myline[pos] != '\n'; pos++){
+            pin += myline[pos];
+        }
+        pin2 = std::stoi(pin);
 
         auto findComp1 = this->_chipset.find(component1);
         if (findComp1 == this->_chipset.end())

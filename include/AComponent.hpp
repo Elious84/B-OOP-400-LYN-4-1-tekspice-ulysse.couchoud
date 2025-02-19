@@ -40,5 +40,7 @@ namespace nts {
             std::size_t _maxPin;
             Tristate _state;
             std::string _componentName;
+
+            std::map<std::size_t, nts::Tristate> _cache;
     };
 };
