@@ -18,6 +18,7 @@
 #include "../include/ElementaryComponents/XorComponent.hpp"
 #include "../include/GatesComponents/Component4081.hpp"
 #include "../include/GatesComponents/Component4071.hpp"
+#include "../include/GatesComponents/Component4001.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
 {
@@ -72,6 +73,8 @@ nts::IComponent *Parsing::FindComponent(std::string component)
         return new nts::Component4081();
     if (component == "4071")
         return new nts::Component4071();
+    if (component == "4001")
+        return new nts::Component4001();
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
