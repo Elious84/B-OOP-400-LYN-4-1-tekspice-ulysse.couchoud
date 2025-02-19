@@ -19,23 +19,16 @@ nts::Component4081::~Component4081()
 
 void nts::Component4081::simulate(std::size_t)
 {
-    _cache.clear(); // Efface le cache pour forcer le recalcul des valeurs
     compute(3);
     compute(4);
     compute(10);
     compute(11);
 }
 
-
 nts::Tristate nts::Component4081::compute(std::size_t pin)
 {
     if (pin >= 14)
         throw nts::AComponent::Error("AND ERROR: The pin is unavailable");
-
-    // Vérifie si la valeur a déjà été calculée
-    if (_cache.find(pin) != _cache.end()) {
-        return _cache[pin];
-    }
 
     nts::Tristate pin1, pin2;
     if (pin == 3) {
@@ -51,20 +44,16 @@ nts::Tristate nts::Component4081::compute(std::size_t pin)
         pin1 = this->getLink(12);
         pin2 = this->getLink(13);
     } else {
-        return nts::Tristate::False;
+        return nts::Tristate::Undefined;
     }
 
-    nts::Tristate result;
     if (pin1 == False && pin2 == False)
-        result = nts::Tristate::False;
+        return nts::Tristate::False;
     if (pin1 == True && pin2 == True)
-        result = nts::Tristate::True;
+        return nts::Tristate::True;
     if ((pin1 == True && pin2 == Undefined) || (pin2 == True && pin1 == Undefined))
-        result = nts::Tristate::Undefined;
+        return nts::Tristate::Undefined;
     if (pin1 == Undefined && pin2 == Undefined)
-        result = nts::Tristate::Undefined;
-    result = nts::Tristate::False;
-
-    _cache[pin] = result; // Stocke la valeur pour éviter de la recalculer à chaque appel
-    return result;
+        return nts::Tristate::Undefined;
+    return nts::Tristate::False;
 }
