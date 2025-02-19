@@ -20,6 +20,7 @@ SRC = ./Main.cpp\
 	./src/GatesComponents/Component4071.cpp \
 	./src/GatesComponents/Component4001.cpp \
 	./src/GatesComponents/Component4030.cpp \
+	./src/GatesComponents/Component4011.cpp \
 	./src/Parsing.cpp \
 	./src/AComponent.cpp\
 	./src/Circuit.cpp\

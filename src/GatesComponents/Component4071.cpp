@@ -20,7 +20,7 @@ nts::Component4071::~Component4071()
 nts::Tristate nts::Component4071::compute(std::size_t pin)
 {
     if (pin > 14)
-        throw nts::AComponent::Error("AND ERROR: The pin is unavailable");
+        throw nts::AComponent::Error("4071 ERROR: The pin is unavailable");
 
     nts::Tristate pin1, pin2;
     if (pin == 3) {
