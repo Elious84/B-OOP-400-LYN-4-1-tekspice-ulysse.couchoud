@@ -17,6 +17,7 @@ SRC = ./Main.cpp\
 	./src/ElementaryComponents/XorComponent.cpp \
 	./src/ElementaryComponents/LoggerComponent.cpp \
 	./src/GatesComponents/Component4081.cpp \
+	./src/GatesComponents/Component4071.cpp \
 	./src/Parsing.cpp \
 	./src/AComponent.cpp\
 	./src/Circuit.cpp\

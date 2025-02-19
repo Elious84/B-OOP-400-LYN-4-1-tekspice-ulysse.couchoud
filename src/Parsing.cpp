@@ -17,6 +17,7 @@
 #include "../include/ElementaryComponents/OrComponent.hpp"
 #include "../include/ElementaryComponents/XorComponent.hpp"
 #include "../include/GatesComponents/Component4081.hpp"
+#include "../include/GatesComponents/Component4071.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
 {
@@ -69,6 +70,8 @@ nts::IComponent *Parsing::FindComponent(std::string component)
         return new nts::XorComponent();
     if (component == "4081")
         return new nts::Component4081();
+    if (component == "4071")
+        return new nts::Component4071();
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
@@ -111,7 +114,7 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
 
         std::size_t pos = 0;
 
-        std::string pin;
+        std::string pin = "";
         
         for (pos = 0; myline[pos] != ':'; pos++){
             component1 += myline[pos];
@@ -125,7 +128,7 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
             component2 += myline[pos];
         }
         pos += 1;
-        for (; myline[pos] != '\n'; pos++){
+        for (; myline[pos] != '\0' && myline[pos] != '\n'; pos++){
             pin += myline[pos];
         }
         pin2 = std::stoi(pin);

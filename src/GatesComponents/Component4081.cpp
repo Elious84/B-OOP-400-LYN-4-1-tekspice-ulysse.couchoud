@@ -27,7 +27,7 @@ void nts::Component4081::simulate(std::size_t)
 
 nts::Tristate nts::Component4081::compute(std::size_t pin)
 {
-    if (pin >= 14)
+    if (pin > 14)
         throw nts::AComponent::Error("AND ERROR: The pin is unavailable");
 
     nts::Tristate pin1, pin2;
