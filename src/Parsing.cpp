@@ -5,26 +5,31 @@
 ** Parsing
 */
 
-#include "../include/Include.hpp"
 #include "../include/Parsing.hpp"
-#include "../include/SpecialComponents/InputComponent.hpp"
-#include "../include/SpecialComponents/OutputComponent.hpp"
-#include "../include/SpecialComponents/ClockComponent.hpp"
-#include "../include/SpecialComponents/TrueComponent.hpp"
-#include "../include/SpecialComponents/FalseComponent.hpp"
+#include "../include/Circuit.hpp"
 #include "../include/ElementaryComponents/AndComponent.hpp"
 #include "../include/ElementaryComponents/NotComponent.hpp"
 #include "../include/ElementaryComponents/OrComponent.hpp"
 #include "../include/ElementaryComponents/XorComponent.hpp"
-#include "../include/GatesComponents/Component4081.hpp"
-#include "../include/GatesComponents/Component4071.hpp"
 #include "../include/GatesComponents/Component4001.hpp"
-#include "../include/GatesComponents/Component4030.hpp"
 #include "../include/GatesComponents/Component4011.hpp"
+#include "../include/GatesComponents/Component4030.hpp"
 #include "../include/GatesComponents/Component4069.hpp"
-#include "../include/Circuit.hpp"
+#include "../include/GatesComponents/Component4071.hpp"
+#include "../include/GatesComponents/Component4081.hpp"
+#include "../include/Include.hpp"
+#include "../include/SpecialComponents/ClockComponent.hpp"
+#include "../include/SpecialComponents/FalseComponent.hpp"
+#include "../include/SpecialComponents/InputComponent.hpp"
+#include "../include/SpecialComponents/OutputComponent.hpp"
+#include "../include/SpecialComponents/TrueComponent.hpp"
+#include <cstddef>
+#include <cstring>
+#include <ostream>
+#include <string>
+#include <vector>
 
-Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
+Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
 }
 
@@ -33,30 +38,69 @@ Parsing::~Parsing()
     _chipset.clear();
 }
 
+std::string Parsing::CleanUp(const std::string &line)
+{
+    size_t pos = line.find('#');
+    std::string cleaned;
+    if (pos != std::string::npos) {
+        cleaned = line.substr(0, pos);
+    } else {
+        cleaned = line;
+    }
+    cleaned.erase(0, cleaned.find_first_not_of(" \t"));
+    cleaned.erase(cleaned.find_last_not_of(" \t") + 1);
+    std::string result;
+    bool space = false;
+    for (char c : cleaned) {
+        if (c == ' ' || c == '\t') {
+            if (!space) {
+                result += ' ';
+                space = true;
+            }
+        } else {
+            result += c;
+            space = false;
+        }
+    }
+
+    return result;
+}
+
 void Parsing::OpenFile()
 {
-    if (_argc == 1){
+    if (_argc == 1) {
         throw Circuit::Error("ERROR: You need to provide a file");
     }
-    std::ifstream myfile (_argv[1]);
+    std::ifstream myfile(_argv[1]);
     std::string myline;
-    if (myfile.is_open()){
-        for (; std::getline(myfile, myline) && myline[0] == '#';);
-        if (myline.empty())
-            std::getline(myfile, myline);
-        if (strcmp(myline.c_str(), ".chipsets:"))
-            throw Circuit::Error("ERROR: No .chipsets in file");
-        this->ChipsetParse(myfile, myline);
-        std::getline(myfile, myline);
-        this->LinkParse(myfile, myline);
+    std::vector<std::string> file_text;
+    if (myfile.is_open()) {
+        while (std::getline(myfile, myline)) {
+            file_text.push_back(CleanUp(myline));
+        }
+        for (int i = file_text.size() - 1; i >= 0; i--) {
+            if (file_text[i].empty()) {
+                file_text.erase(file_text.begin() + i);
+            }
+        }
     } else {
         throw Circuit::Error("ERROR: Unknow component name");
+    }
+    for (; _indice < file_text.size(); _indice++) {
+        if (strcmp(file_text[_indice].c_str(), ".chipsets:") == 0) {
+            _indice++;
+            this->ChipsetParse(file_text);
+        }
+        if (strcmp(file_text[_indice].c_str(), ".links:") == 0) {
+            _indice++;
+            this->LinkParse(file_text);
+        }
     }
 }
 
 std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
 {
-    if (component =="input")
+    if (component == "input")
         return std::make_unique<nts::InputComponent>();
     if (component == "output")
         return std::make_unique<nts::OutputComponent>();
@@ -89,22 +133,22 @@ std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
-void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
+void Parsing::ChipsetParse(std::vector<std::string> file_text)
 {
-    for (int i = 0; std::getline(myfile, myline) && !myline.empty(); i++){
+    for (; strcmp(file_text[_indice ].c_str(), ".links:") != 0; _indice++) {
         std::string component;
         std::string name;
         std::size_t pos = 0;
 
-        for (pos = 0; myline[pos] != ' '; pos++){
-            component += myline[pos];
+        for (pos = 0; file_text[_indice][pos] != ' '; pos++) {
+            component += file_text[_indice][pos];
         }
-        for (; myline[pos] == ' '; pos++){
-        }
-        for (; pos < myline.length(); pos++){
-            if (myline[pos] == '#' || myline[pos] == ' ')
+        for (; file_text[_indice][pos] == ' '; pos++) {}
+        for (; pos < file_text[_indice].length(); pos++) {
+            if (file_text[_indice][pos] == '#'
+                || file_text[_indice][pos] == ' ')
                 break;
-            name += myline[pos];
+            name += file_text[_indice][pos];
         }
 
         if (name.empty())
@@ -112,14 +156,15 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
 
         auto find = this->_chipset.find(name);
         if (find != this->_chipset.end())
-            throw Circuit::Error("ERROR: Several components share the same name.");
+            throw Circuit::Error(
+                "ERROR: Several components share the same name.");
         this->_chipset[name] = FindComponent(component);
     }
 }
 
-void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
+void Parsing::LinkParse(std::vector<std::string> file_text)
 {
-    for (int i = 0; std::getline(myfile, myline); i++){
+    for (; _indice < file_text.size(); _indice++) {
         std::string component1 = "";
         std::string component2 = "";
 
@@ -129,31 +174,35 @@ void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
         std::size_t pos = 0;
 
         std::string pin = "";
-        
-        for (pos = 0; myline[pos] != ':'; pos++){
-            component1 += myline[pos];
+
+        for (pos = 0; file_text[_indice][pos] != ':'; pos++) {
+            component1 += file_text[_indice][pos];
         }
         pos += 1;
-        pin1 = std::stoi(std::string(1, myline[pos]));
+        pin1 = std::stoi(std::string(1, file_text[_indice][pos]));
         pos += 1;
-        for (; myline[pos] == ' '; pos++){
-        }
-        for (; myline[pos] != ':'; pos++){
-            component2 += myline[pos];
+        for (; file_text[_indice][pos] == ' '; pos++) {}
+        for (; file_text[_indice][pos] != ':'; pos++) {
+            component2 += file_text[_indice][pos];
         }
         pos += 1;
-        for (; myline[pos] != '\0' && myline[pos] != '\n'; pos++){
-            pin += myline[pos];
+        for (;
+            file_text[_indice][pos] != '\0' && file_text[_indice][pos] != '\n';
+            pos++) {
+            pin += file_text[_indice][pos];
         }
         pin2 = std::stoi(pin);
 
         auto findComp1 = this->_chipset.find(component1);
         if (findComp1 == this->_chipset.end())
-            throw Circuit::Error("ERROR: Unknow component name '" + component1 + "'");
+            throw Circuit::Error(
+                "ERROR: Unknow component name '" + component1 + "'");
 
         auto findComp2 = this->_chipset.find(component2);
         if (findComp2 == this->_chipset.end())
-            throw Circuit::Error("ERROR: Unknown component name '" + component2 + "'");
+            throw Circuit::Error(
+                "ERROR: Unknown component name '" + component2 + "'");
+
 
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
     }

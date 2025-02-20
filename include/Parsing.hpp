@@ -7,6 +7,7 @@
 
 #include "../include/Include.hpp"
 #include "IComponent.hpp"
+#include <cstddef>
 #include <vector>
 #pragma once
 
@@ -15,13 +16,15 @@ class Parsing {
         Parsing(int argc, char **argv);
         ~Parsing();
         void OpenFile();
-        void ChipsetParse(std::ifstream &myfile, std::string myline);
-        void LinkParse(std::ifstream &myfile, std::string myline);
+        std::string CleanUp(const std::string&);
+        void ChipsetParse(std::vector<std::string>);
+        void LinkParse(std::vector<std::string>);
         std::unique_ptr<nts::IComponent> FindComponent(std::string component);
     protected:
         std::map<std::string, std::unique_ptr<nts::IComponent>> _chipset;
     private:
         int _argc;
         char **_argv;
+        size_t _indice;
 
 };
