@@ -9,10 +9,11 @@
 #include "../include/Include.hpp"
 #include "IComponent.hpp"
 #include <csignal>
+#include "Parsing.hpp"
 
-class Circuit {
+class Circuit : public Parsing {
     public:
-        Circuit();
+        Circuit(int argc, char **argv);
         ~Circuit();
         void CLI();
         void display();
@@ -29,7 +30,6 @@ class Circuit {
                 std::string _errorMsg;
         };
     protected:
-        std::map<std::string, nts::IComponent *> _chipset;
     private:
         std::size_t _tick;
         std::map<std::string, nts::Tristate> _mapTemp;

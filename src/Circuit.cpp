@@ -7,8 +7,9 @@
 
 #include "../include/Circuit.hpp"
 
-Circuit::Circuit() : _tick(0)
+Circuit::Circuit(int argc, char **argv) : Parsing(argc, argv)
 {
+    _tick = 0;
 }
 
 Circuit::~Circuit()

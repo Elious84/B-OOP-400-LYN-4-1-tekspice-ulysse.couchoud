@@ -22,6 +22,7 @@
 #include "../include/GatesComponents/Component4030.hpp"
 #include "../include/GatesComponents/Component4011.hpp"
 #include "../include/GatesComponents/Component4069.hpp"
+#include "../include/Circuit.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
 {
