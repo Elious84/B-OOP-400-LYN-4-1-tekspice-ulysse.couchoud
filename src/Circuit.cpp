@@ -22,14 +22,14 @@ void Circuit::display()
     std::cout << "input(s):" << std::endl;
 
     for (auto &i : this->_chipset){
-        if (i.second->getMaxPin() == 1 && i.second->getComponentName() != "output")
-            std::cout << "   " << i.first << ": " << i.second->compute(1) << std::endl;
+        if (i.second->getMaxPin() == 1 && i.second->getComponentName() != "output" && i.second->getComponentName() != "true" && i.second->getComponentName() != "false")
+            std::cout << "  " << i.first << ": " << i.second->compute(1) << std::endl;
     }
 
     std::cout << "output(s):" << std::endl;
     for (auto &i : this->_chipset){
         if (i.second->getComponentName() == "output"){
-            std::cout << "   " << i.first << ": " << i.second->getLink(1) << std::endl;
+            std::cout << "  " << i.first << ": " << i.second->getLink(1) << std::endl;
         }
     }
 }

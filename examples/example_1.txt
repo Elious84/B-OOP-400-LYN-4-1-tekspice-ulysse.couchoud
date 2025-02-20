@@ -5,7 +5,7 @@
 # in_2  -2-+---/
 
 .chipsets:
-input in_1
+true in_1
 input in_2 # Ceci est un commentaire
 output out
 and gate
