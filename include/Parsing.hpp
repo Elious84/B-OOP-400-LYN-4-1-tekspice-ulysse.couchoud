@@ -17,9 +17,9 @@ class Parsing {
         void OpenFile();
         void ChipsetParse(std::ifstream &myfile, std::string myline);
         void LinkParse(std::ifstream &myfile, std::string myline);
-        nts::IComponent *FindComponent(std::string component);
+        std::unique_ptr<nts::IComponent> FindComponent(std::string component);
     protected:
-        std::map<std::string, nts::IComponent *> _chipset;
+        std::map<std::string, std::unique_ptr<nts::IComponent>> _chipset;
     private:
         int _argc;
         char **_argv;

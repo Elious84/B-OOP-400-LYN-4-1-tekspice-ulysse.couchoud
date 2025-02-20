@@ -30,6 +30,7 @@ Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv)
 
 Parsing::~Parsing()
 {
+    _chipset.clear();
 }
 
 void Parsing::OpenFile()
@@ -53,38 +54,38 @@ void Parsing::OpenFile()
     }
 }
 
-nts::IComponent *Parsing::FindComponent(std::string component)
+std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
 {
     if (component =="input")
-        return new nts::InputComponent();
+        return std::make_unique<nts::InputComponent>();
     if (component == "output")
-        return new nts::OutputComponent();
+        return std::make_unique<nts::OutputComponent>();
     if (component == "true")
-        return new nts::TrueComponent();
+        return std::make_unique<nts::TrueComponent>();
     if (component == "false")
-        return new nts::FalseComponent();
+        return std::make_unique<nts::FalseComponent>();
     if (component == "clock")
-        return new nts::ClockComponent();
+        return std::make_unique<nts::ClockComponent>();
     if (component == "and")
-        return new nts::AndComponent();
+        return std::make_unique<nts::AndComponent>();
     if (component == "not")
-        return new nts::NotComponent();
+        return std::make_unique<nts::NotComponent>();
     if (component == "or")
-        return new nts::OrComponent();
+        return std::make_unique<nts::OrComponent>();
     if (component == "xor")
-        return new nts::XorComponent();
+        return std::make_unique<nts::XorComponent>();
     if (component == "4081")
-        return new nts::Component4081();
+        return std::make_unique<nts::Component4081>();
     if (component == "4071")
-        return new nts::Component4071();
+        return std::make_unique<nts::Component4071>();
     if (component == "4001")
-        return new nts::Component4001();
+        return std::make_unique<nts::Component4001>();
     if (component == "4030")
-        return new nts::Component4030();
+        return std::make_unique<nts::Component4030>();
     if (component == "4011")
-        return new nts::Component4011();
+        return std::make_unique<nts::Component4011>();
     if (component == "4069")
-        return new nts::Component4069();
+        return std::make_unique<nts::Component4069>();
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
@@ -119,11 +120,11 @@ void Parsing::ChipsetParse(std::ifstream &myfile, std::string myline)
 void Parsing::LinkParse(std::ifstream &myfile, std::string myline)
 {
     for (int i = 0; std::getline(myfile, myline); i++){
-        std::string component1;
-        std::string component2;
+        std::string component1 = "";
+        std::string component2 = "";
 
-        std::size_t pin1;
-        std::size_t pin2;
+        std::size_t pin1 = 0;
+        std::size_t pin2 = 0;
 
         std::size_t pos = 0;
 
