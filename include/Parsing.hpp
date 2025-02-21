@@ -5,26 +5,35 @@
 ** Parsing
 */
 
+#pragma once
+
 #include "../include/Include.hpp"
 #include "IComponent.hpp"
-#include <cstddef>
 #include <vector>
-#pragma once
+#include <map>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <functional>
+#include <memory>
+#include <stdexcept>
 
 class Parsing {
     public:
         Parsing(int argc, char **argv);
         ~Parsing();
+
         void OpenFile();
         std::string CleanUp(const std::string&);
         void ChipsetParse(std::vector<std::string>);
         void LinkParse(std::vector<std::string>);
-        std::unique_ptr<nts::IComponent> FindComponent(std::string component);
+        std::unique_ptr<nts::IComponent> createComponent(const std::string& component);
+
     protected:
         std::map<std::string, std::unique_ptr<nts::IComponent>> _chipset;
+
     private:
         int _argc;
         char **_argv;
         size_t _indice;
-
 };
