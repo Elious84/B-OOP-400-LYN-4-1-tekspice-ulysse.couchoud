@@ -23,11 +23,8 @@
 #include "../include/SpecialComponents/InputComponent.hpp"
 #include "../include/SpecialComponents/OutputComponent.hpp"
 #include "../include/SpecialComponents/TrueComponent.hpp"
-#include <cstddef>
-#include <cstring>
-#include <ostream>
-#include <string>
-#include <vector>
+#include "../include/AdvancedComponents/Component4008.hpp"
+#include "../include/AdvancedComponents/Component4013.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -130,6 +127,10 @@ std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
         return std::make_unique<nts::Component4011>();
     if (component == "4069")
         return std::make_unique<nts::Component4069>();
+    if (component == "4008")
+        return std::make_unique<nts::Component4008>();
+    if (component == "4013")
+        return std::make_unique<nts::Component4013>();
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
