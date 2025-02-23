@@ -25,7 +25,6 @@
 #include "../include/SpecialComponents/TrueComponent.hpp"
 #include "../include/AdvancedComponents/Component4008.hpp"
 #include "../include/AdvancedComponents/Component4013.hpp"
-#include "../include/AdvancedComponents/Component4514.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -96,45 +95,33 @@ void Parsing::OpenFile()
     }
 }
 
-std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
-{
-    if (component == "input")
-        return std::make_unique<nts::InputComponent>();
-    if (component == "output")
-        return std::make_unique<nts::OutputComponent>();
-    if (component == "true")
-        return std::make_unique<nts::TrueComponent>();
-    if (component == "false")
-        return std::make_unique<nts::FalseComponent>();
-    if (component == "clock")
-        return std::make_unique<nts::ClockComponent>();
-    if (component == "and")
-        return std::make_unique<nts::AndComponent>();
-    if (component == "not")
-        return std::make_unique<nts::NotComponent>();
-    if (component == "or")
-        return std::make_unique<nts::OrComponent>();
-    if (component == "xor")
-        return std::make_unique<nts::XorComponent>();
-    if (component == "4081")
-        return std::make_unique<nts::Component4081>();
-    if (component == "4071")
-        return std::make_unique<nts::Component4071>();
-    if (component == "4001")
-        return std::make_unique<nts::Component4001>();
-    if (component == "4030")
-        return std::make_unique<nts::Component4030>();
-    if (component == "4011")
-        return std::make_unique<nts::Component4011>();
-    if (component == "4069")
-        return std::make_unique<nts::Component4069>();
-    if (component == "4008")
-        return std::make_unique<nts::Component4008>();
-    if (component == "4013")
-        return std::make_unique<nts::Component4013>();
-    if (component == "4514")
-        return std::make_unique<nts::Component4514>();
-    throw Circuit::Error("ERROR: Unknow component name.");
+static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>>& getComponentFactory() {
+    static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> componentFactory = {
+        {"input", []() { return std::make_unique<nts::InputComponent>(); }},
+        {"output", []() { return std::make_unique<nts::OutputComponent>(); }},
+        {"true", []() { return std::make_unique<nts::TrueComponent>(); }},
+        {"false", []() { return std::make_unique<nts::FalseComponent>(); }},
+        {"clock", []() { return std::make_unique<nts::ClockComponent>(); }},
+        {"and", []() { return std::make_unique<nts::AndComponent>(); }},
+        {"not", []() { return std::make_unique<nts::NotComponent>(); }},
+        {"or", []() { return std::make_unique<nts::OrComponent>(); }},
+        {"xor", []() { return std::make_unique<nts::XorComponent>(); }},
+        {"4081", []() { return std::make_unique<nts::Component4081>(); }},
+        {"4071", []() { return std::make_unique<nts::Component4071>(); }},
+        {"4001", []() { return std::make_unique<nts::Component4001>(); }},
+        {"4030", []() { return std::make_unique<nts::Component4030>(); }},
+        {"4011", []() { return std::make_unique<nts::Component4011>(); }},
+        {"4069", []() { return std::make_unique<nts::Component4069>(); }}
+    };
+    return componentFactory;
+}
+
+std::unique_ptr<nts::IComponent> Parsing::createComponent(const std::string& component) {
+    const auto& factory = getComponentFactory();
+    auto it = factory.find(component);
+    if (it != factory.end())
+        return it->second();
+    throw Circuit::Error("ERROR: Unknown component name.");
 }
 
 void Parsing::ChipsetParse(std::vector<std::string> file_text)
@@ -162,7 +149,7 @@ void Parsing::ChipsetParse(std::vector<std::string> file_text)
         if (find != this->_chipset.end())
             throw Circuit::Error(
                 "ERROR: Several components share the same name.");
-        this->_chipset[name] = FindComponent(component);
+        this->_chipset[name] = createComponent(component);
     }
 }
 
@@ -207,7 +194,7 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             throw Circuit::Error(
                 "ERROR: Unknown component name '" + component2 + "'");
 
-        // std::cout << component1 << ":" << pin1 << " link to " << component2 << ":" << pin2 << std::endl;
+
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
     }
 }
