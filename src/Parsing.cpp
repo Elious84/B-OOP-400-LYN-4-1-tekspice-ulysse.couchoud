@@ -25,6 +25,7 @@
 #include "../include/SpecialComponents/TrueComponent.hpp"
 #include "../include/AdvancedComponents/Component4008.hpp"
 #include "../include/AdvancedComponents/Component4013.hpp"
+#include "../include/AdvancedComponents/Component4514.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -131,6 +132,8 @@ std::unique_ptr<nts::IComponent> Parsing::FindComponent(std::string component)
         return std::make_unique<nts::Component4008>();
     if (component == "4013")
         return std::make_unique<nts::Component4013>();
+    if (component == "4514")
+        return std::make_unique<nts::Component4514>();
     throw Circuit::Error("ERROR: Unknow component name.");
 }
 
@@ -204,7 +207,7 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             throw Circuit::Error(
                 "ERROR: Unknown component name '" + component2 + "'");
 
-
+        // std::cout << component1 << ":" << pin1 << " link to " << component2 << ":" << pin2 << std::endl;
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
     }
 }

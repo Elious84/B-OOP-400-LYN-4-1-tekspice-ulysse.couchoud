@@ -31,7 +31,7 @@ void nts::AComponent::setLink(std::size_t pin, nts::IComponent &other, std::size
     _link[pin] = std::make_pair(&other, otherPin);
     other.setLinkOther(otherPin, *this, pin);
     // std::cout << "[DEBUG] Link set: " << _componentName << " pin " << pin
-            //   << " -> " << other.getComponentName() << " pin " << otherPin << std::endl;
+    //            << " -> " << other.getComponentName() << " pin " << otherPin << std::endl;
 }
 
 void nts::AComponent::setLinkOther(std::size_t pin, nts::IComponent &other, std::size_t otherPin)

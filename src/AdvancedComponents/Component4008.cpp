@@ -19,7 +19,7 @@ nts::Component4008::~Component4008()
 
 nts::Tristate nts::Component4008::compute(std::size_t pin)
 {
-    if (pin > 16)
+    if (pin > _maxPin)
         throw nts::AComponent::Error("4008 ERROR: The pin is unavailable");
 
     nts::Tristate pin1, pin2, pin3, sum, carry;
