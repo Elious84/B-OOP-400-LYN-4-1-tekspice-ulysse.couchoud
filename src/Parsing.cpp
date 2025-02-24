@@ -115,6 +115,7 @@ static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::
         {"4011", []() { return std::make_unique<nts::Component4011>(); }},
         {"4069", []() { return std::make_unique<nts::Component4069>(); }},
         {"4514", []() { return std::make_unique<nts::Component4514>(); }},
+        {"4013", []() { return std::make_unique<nts::Component4013>(); }},
         {"4040", []() { return std::make_unique<nts::Component4040>(); }}
     };
     return componentFactory;
