@@ -27,6 +27,7 @@
 #include "../include/AdvancedComponents/Component4013.hpp"
 #include "../include/AdvancedComponents/Component4514.hpp"
 #include "../include/AdvancedComponents/Component4040.hpp"
+#include <cstddef>
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -86,11 +87,11 @@ void Parsing::OpenFile()
         throw Circuit::Error("ERROR: Unknow component name");
     }
     for (; _indice < file_text.size(); _indice++) {
-        if (strcmp(file_text[_indice].c_str(), ".chipsets:") == 0) {
+        if (file_text[_indice].compare(".chipsets:") == 0) {
             _indice++;
             this->ChipsetParse(file_text);
         }
-        if (strcmp(file_text[_indice].c_str(), ".links:") == 0) {
+        if (file_text[_indice].compare(".links:") == 0) {
             _indice++;
             this->LinkParse(file_text);
         }
@@ -131,7 +132,7 @@ std::unique_ptr<nts::IComponent> Parsing::createComponent(const std::string& com
 
 void Parsing::ChipsetParse(std::vector<std::string> file_text)
 {
-    for (; strcmp(file_text[_indice ].c_str(), ".links:") != 0; _indice++) {
+    for (; _indice < file_text.size() && file_text[_indice].compare(".links:") != 0; _indice++) {
         std::string component;
         std::string name;
         std::size_t pos = 0;
