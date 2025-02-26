@@ -100,6 +100,9 @@ void Parsing::OpenFile()
     } else {
         throw Circuit::Error("ERROR: Unknow component name");
     }
+    if (file_text.size() == 0) {
+        throw Circuit::Error("The file is empty");
+    }
     for (; _indice < file_text.size(); _indice++) {
         if (file_text[_indice].compare(".chipsets:") == 0) {
             if (file_text[_indice + 1].compare(".links:") == 0 || file_text[_indice + 1].compare("") == 0) {
