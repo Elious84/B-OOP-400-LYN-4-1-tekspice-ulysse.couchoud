@@ -71,6 +71,8 @@ void Circuit::setValue(std::string myline)
 
 void Circuit::simulate()
 {
+    std::size_t pin = 1;
+
     _tick += 1;
     for (auto i : _mapTemp){
         auto find = this->_chipset.find(i.first);
