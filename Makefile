@@ -37,10 +37,12 @@ NAME = nanotekspice
 FLAGS = -std=c++20 -Wall -Wextra -Werror -g3
 
 all: $(NAME)
-$(NAME):
-	g++ $(FLAGS) -o $(NAME) $(SRC)
 
-clean: $(shell rm -f $(OBJ))
+$(NAME): $(OBJ)
+	g++ $(FLAGS) -o $(NAME) $(OBJ)
+
+clean:
+	rm -f $(OBJ)
 
 fclean: clean
 	rm -f $(NAME)
