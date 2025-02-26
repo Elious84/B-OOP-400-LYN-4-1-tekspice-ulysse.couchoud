@@ -28,7 +28,7 @@ class Parsing {
         void ChipsetParse(std::vector<std::string>);
         void LinkParse(std::vector<std::string>);
         std::unique_ptr<nts::IComponent> createComponent(const std::string& component);
-        bool isNomber(const std::string& str);
+        bool isNumber(const std::string& str);
 
     protected:
         std::map<std::string, std::unique_ptr<nts::IComponent>> _chipset;

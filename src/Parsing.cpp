@@ -39,7 +39,7 @@ Parsing::~Parsing()
 }
 
 
-bool Parsing::isNomber(const std::string& str) {
+bool Parsing::isNumber(const std::string& str) {
     if (str.empty())
         return false;
     size_t start = (str[0] == '+' || str[0] == '-') ? 1 : 0;
@@ -207,10 +207,10 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             pos++) {
             pin += file_text[_indice][pos];
         }
-        if (isNomber(pin)) {
+        if (isNumber(pin)) {
             pin2 = std::stoi(pin);
         } else {
-            throw Circuit::Error("It's not a number");
+            throw Circuit::Error("Pin must be a number");
         }
 
         auto findComp1 = this->_chipset.find(component1);
