@@ -36,7 +36,7 @@ namespace nts {
         };
         protected:
             std::size_t _pin;
-            std::map<std::size_t, std::pair<IComponent *, std::size_t>> _link;
+            std::map<std::size_t, std::pair<nts::IComponent *, std::size_t>> _link;
             std::size_t _maxPin;
             Tristate _state;
             std::string _componentName;

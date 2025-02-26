@@ -109,7 +109,7 @@ void Circuit::CLI()
                 std::cerr << e.what() << std::endl;
             }
         } else if (my_line == "exit"){
-            exit(0);
+            return;
         } else if (my_line == "simulate"){
             simulate();
         } else if (my_line == "loop"){

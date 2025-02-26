@@ -96,6 +96,7 @@ void Parsing::OpenFile()
             this->LinkParse(file_text);
         }
     }
+    myfile.close();
 }
 
 static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>>& getComponentFactory() {
@@ -199,7 +200,6 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
         if (findComp2 == this->_chipset.end())
             throw Circuit::Error(
                 "ERROR: Unknown component name '" + component2 + "'");
-
 
         findComp1->second->setLink(pin1, *findComp2->second, pin2);
     }
