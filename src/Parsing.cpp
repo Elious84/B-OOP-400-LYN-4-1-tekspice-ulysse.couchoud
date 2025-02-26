@@ -39,12 +39,10 @@ Parsing::~Parsing()
 }
 
 
-bool Parsing::estNombre(const std::string& str) {
-    if (str.empty()) return false;
-    // Vérifier si le premier caractère est un signe (+ ou -) ou un chiffre
+bool Parsing::isNomber(const std::string& str) {
+    if (str.empty())
+        return false;
     size_t start = (str[0] == '+' || str[0] == '-') ? 1 : 0;
-
-    // Vérifier que tous les caractères restants sont des chiffres
     for (size_t i = start; i < str.size(); ++i) {
         if (!std::isdigit(str[i])) {
             return false;
@@ -209,7 +207,7 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             pos++) {
             pin += file_text[_indice][pos];
         }
-        if (estNombre(pin)) {
+        if (isNomber(pin)) {
             pin2 = std::stoi(pin);
         } else {
             throw Circuit::Error("It's not a number");
