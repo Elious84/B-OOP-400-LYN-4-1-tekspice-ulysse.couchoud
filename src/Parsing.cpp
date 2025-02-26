@@ -102,6 +102,9 @@ void Parsing::OpenFile()
     }
     for (; _indice < file_text.size(); _indice++) {
         if (file_text[_indice].compare(".chipsets:") == 0) {
+            if (file_text[_indice + 1].compare(".links:") == 0 || file_text[_indice + 1].compare("") == 0) {
+                throw Circuit::Error("ERROR: Input not found in chipset.");
+            }
             _indice++;
             this->ChipsetParse(file_text);
         }
