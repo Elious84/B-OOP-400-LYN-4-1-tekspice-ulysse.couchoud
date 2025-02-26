@@ -38,6 +38,22 @@ Parsing::~Parsing()
     _chipset.clear();
 }
 
+
+bool Parsing::estNombre(const std::string& str) {
+    if (str.empty()) return false;
+    // Vérifier si le premier caractère est un signe (+ ou -) ou un chiffre
+    size_t start = (str[0] == '+' || str[0] == '-') ? 1 : 0;
+
+    // Vérifier que tous les caractères restants sont des chiffres
+    for (size_t i = start; i < str.size(); ++i) {
+        if (!std::isdigit(str[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+
 std::string Parsing::CleanUp(const std::string &line)
 {
     size_t pos = line.find('#');
@@ -184,7 +200,7 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
         pin1 = std::stoi(std::string(1, file_text[_indice][pos]));
         pos += 1;
         for (; file_text[_indice][pos] == ' '; pos++) {}
-        for (; file_text[_indice][pos] != ':'; pos++) {
+        for (; file_text[_indice][pos] != ':' && file_text[_indice][pos] != '\0'; pos++) {
             component2 += file_text[_indice][pos];
         }
         pos += 1;
@@ -193,7 +209,11 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             pos++) {
             pin += file_text[_indice][pos];
         }
-        pin2 = std::stoi(pin);
+        if (estNombre(pin)) {
+            pin2 = std::stoi(pin);
+        } else {
+            throw Circuit::Error("It's not a number");
+        }
 
         auto findComp1 = this->_chipset.find(component1);
         if (findComp1 == this->_chipset.end())
