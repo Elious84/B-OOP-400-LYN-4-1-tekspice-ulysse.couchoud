@@ -173,7 +173,10 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
         std::size_t pos = 0;
 
         std::string pin = "";
-
+        if (file_text[_indice].find(':') == std::string::npos) {
+            throw Circuit::Error(
+                "ERROR: Unknow component name :");
+        }
         for (pos = 0; file_text[_indice][pos] != ':'; pos++) {
             component1 += file_text[_indice][pos];
         }
