@@ -28,6 +28,7 @@
 #include "../include/AdvancedComponents/Component4514.hpp"
 #include "../include/AdvancedComponents/Component4040.hpp"
 #include "../include/AdvancedComponents/Component4017.hpp"
+#include "../include/AdvancedComponents/Component4512.hpp"
 #include <cstddef>
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
@@ -141,7 +142,8 @@ static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::
         {"4013", []() { return std::make_unique<nts::Component4013>(); }},
         {"4040", []() { return std::make_unique<nts::Component4040>(); }},
         {"4008", []() { return std::make_unique<nts::Component4008>(); }},
-        {"4017", []() { return std::make_unique<nts::Component4017>(); }}
+        {"4017", []() { return std::make_unique<nts::Component4017>(); }},
+        {"4512", []() { return std::make_unique<nts::Component4512>(); }}
     };
     return componentFactory;
 }
