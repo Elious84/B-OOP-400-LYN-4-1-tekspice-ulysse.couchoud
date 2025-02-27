@@ -31,6 +31,7 @@
 #include "../include/AdvancedComponents/Component4017.hpp"
 #include "../include/AdvancedComponents/Component4512.hpp"
 #include "../include/AdvancedComponents/Component4801.hpp"
+#include <string>
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -193,6 +194,7 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
     for (; _indice < file_text.size(); _indice++) {
         std::string component1 = "";
         std::string component2 = "";
+        std::string nbr_pin = "";
 
         std::size_t pin1 = 0;
         std::size_t pin2 = 0;
@@ -208,7 +210,10 @@ void Parsing::LinkParse(std::vector<std::string> file_text)
             component1 += file_text[_indice][pos];
         }
         pos += 1;
-        pin1 = std::stoi(std::string(1, file_text[_indice][pos]));
+        for (; isdigit(file_text[_indice][pos]); pos++) {
+            nbr_pin.append(1, file_text[_indice][pos]);
+        }
+        pin1 = std::stoi(nbr_pin);
         pos += 1;
         for (; file_text[_indice][pos] == ' '; pos++) {}
         for (; file_text[_indice][pos] != ':' && file_text[_indice][pos] != '\0'; pos++) {
