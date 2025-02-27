@@ -23,13 +23,14 @@
 #include "../include/SpecialComponents/InputComponent.hpp"
 #include "../include/SpecialComponents/OutputComponent.hpp"
 #include "../include/SpecialComponents/TrueComponent.hpp"
+#include "../include/ElementaryComponents/LoggerComponent.hpp"
 #include "../include/AdvancedComponents/Component4008.hpp"
 #include "../include/AdvancedComponents/Component4013.hpp"
 #include "../include/AdvancedComponents/Component4514.hpp"
 #include "../include/AdvancedComponents/Component4040.hpp"
 #include "../include/AdvancedComponents/Component4017.hpp"
 #include "../include/AdvancedComponents/Component4512.hpp"
-#include <cstddef>
+#include "../include/AdvancedComponents/Component4801.hpp"
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
 {
@@ -132,6 +133,7 @@ static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::
         {"not", []() { return std::make_unique<nts::NotComponent>(); }},
         {"or", []() { return std::make_unique<nts::OrComponent>(); }},
         {"xor", []() { return std::make_unique<nts::XorComponent>(); }},
+        {"logger", []() { return std::make_unique<nts::LoggerComponent>(); }},
         {"4081", []() { return std::make_unique<nts::Component4081>(); }},
         {"4071", []() { return std::make_unique<nts::Component4071>(); }},
         {"4001", []() { return std::make_unique<nts::Component4001>(); }},
@@ -143,7 +145,8 @@ static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::
         {"4040", []() { return std::make_unique<nts::Component4040>(); }},
         {"4008", []() { return std::make_unique<nts::Component4008>(); }},
         {"4017", []() { return std::make_unique<nts::Component4017>(); }},
-        {"4512", []() { return std::make_unique<nts::Component4512>(); }}
+        {"4512", []() { return std::make_unique<nts::Component4512>(); }},
+        {"4801", []() { return std::make_unique<nts::Component4801>(); }}
     };
     return componentFactory;
 }
