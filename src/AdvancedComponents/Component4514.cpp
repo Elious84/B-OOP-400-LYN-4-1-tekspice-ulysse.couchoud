@@ -38,7 +38,7 @@ nts::Tristate nts::Component4514::compute(std::size_t pin)
         return nts::Tristate::Undefined;
 
     if (strobe == nts::Tristate::False || inhibit == nts::Tristate::True)
-        return nts::Tristate::False;
+        return nts::Tristate::True;
 
     if (pin1 == True)
         value += 1;
@@ -50,37 +50,37 @@ nts::Tristate nts::Component4514::compute(std::size_t pin)
         value += 8;
 
     if (pin == 11 && value == 0)
-        return nts::Tristate::False;
-    else if (pin == 9 && value == 1)
-        return nts::Tristate::False;
-    else if (pin == 10 && value == 2)
-        return nts::Tristate::False;
-    else if (pin == 8 && value == 3)
-        return nts::Tristate::False;
-    else if (pin == 7 && value == 4)
-        return nts::Tristate::False;
-    else if (pin == 6 && value == 5)
-        return nts::Tristate::False;
-    else if (pin == 5 && value == 6)
-        return nts::Tristate::False;
-    else if (pin == 4 && value == 7)
-        return nts::Tristate::False;
-    else if (pin == 18 && value == 8)
-        return nts::Tristate::False;
-    else if (pin == 17 && value == 9)
-        return nts::Tristate::False;
-    else if (pin == 20 && value == 10)
-        return nts::Tristate::False;
-    else if (pin == 19 && value == 11)
-        return nts::Tristate::False;
-    else if (pin == 14 && value == 12)
-        return nts::Tristate::False;
-    else if (pin == 13 && value == 13)
-        return nts::Tristate::False;
-    else if (pin == 16 && value == 14)
-        return nts::Tristate::False;
-    else if (pin == 15 && value == 15)
-        return nts::Tristate::False;
-    else
         return nts::Tristate::True;
+    else if (pin == 9 && value == 1)
+        return nts::Tristate::True;
+    else if (pin == 10 && value == 2)
+        return nts::Tristate::True;
+    else if (pin == 8 && value == 3)
+        return nts::Tristate::True;
+    else if (pin == 7 && value == 4)
+        return nts::Tristate::True;
+    else if (pin == 6 && value == 5)
+        return nts::Tristate::True;
+    else if (pin == 5 && value == 6)
+        return nts::Tristate::True;
+    else if (pin == 4 && value == 7)
+        return nts::Tristate::True;
+    else if (pin == 18 && value == 8)
+        return nts::Tristate::True;
+    else if (pin == 17 && value == 9)
+        return nts::Tristate::True;
+    else if (pin == 20 && value == 10)
+        return nts::Tristate::True;
+    else if (pin == 19 && value == 11)
+        return nts::Tristate::True;
+    else if (pin == 14 && value == 12)
+        return nts::Tristate::True;
+    else if (pin == 13 && value == 13)
+        return nts::Tristate::True;
+    else if (pin == 16 && value == 14)
+        return nts::Tristate::True;
+    else if (pin == 15 && value == 15)
+        return nts::Tristate::True;
+    else
+        return nts::Tristate::False;
 }

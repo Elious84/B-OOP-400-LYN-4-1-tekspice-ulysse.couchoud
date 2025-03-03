@@ -46,8 +46,8 @@ nts::Tristate nts::Component4008::compute(std::size_t pin)
         return nts::Tristate::Undefined;
     }
 
-    // if (pin1 == Undefined || pin2 == Undefined || pin3 == Undefined)
-    //     return nts::Tristate::Undefined;
+    if (pin1 == Undefined || pin2 == Undefined || this->getLink(9) == Undefined)
+        return nts::Tristate::Undefined;
 
     int val1 = (pin1 == nts::Tristate::True) ? 1 : 0;
     int val2 = (pin2 == nts::Tristate::True) ? 1 : 0;

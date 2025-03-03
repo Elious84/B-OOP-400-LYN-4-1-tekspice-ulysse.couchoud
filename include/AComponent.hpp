@@ -29,7 +29,6 @@ namespace nts {
                 public:
                     Error(std::string errorMsg);
                     ~Error();
-                    void setError(std::string errorMsg);
                     virtual const char *what() const noexcept;
                 private:
                     std::string _errorMsg;
