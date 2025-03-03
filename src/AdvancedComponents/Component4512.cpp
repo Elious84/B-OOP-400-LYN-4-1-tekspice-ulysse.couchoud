@@ -33,8 +33,11 @@ nts::Tristate nts::Component4512::compute(std::size_t pin)
 
     if (pin1 == nts::Tristate::Undefined || pin2 == nts::Tristate::Undefined ||
         pin3 == nts::Tristate::Undefined || enable == nts::Tristate::Undefined ||
-        enable == nts::Tristate::True || inhibit == nts::Tristate::Undefined)
+        inhibit == nts::Tristate::Undefined)
         return nts::Tristate::Undefined;
+
+    if (enable == nts::Tristate::False)
+        return nts::Tristate::False;
 
     if (inhibit == nts::Tristate::True)
         return nts::Tristate::False;
@@ -46,7 +49,7 @@ nts::Tristate nts::Component4512::compute(std::size_t pin)
     std::map<std::size_t, nts::Tristate>tableVerity = {
         {0, getLink(1)}, {1, getLink(2)}, {2,  getLink(3)},
         {3,  getLink(4)}, {4,  getLink(5)}, {5,  getLink(6)},
-        {6,  getLink(7)}, {7,  getLink(8)}
+        {6,  getLink(7)}, {7,  getLink(9)}
     };
     auto it = tableVerity.find(value);
     if (it != tableVerity.end()) {
