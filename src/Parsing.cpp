@@ -109,7 +109,9 @@ void Parsing::OpenFile()
     }
     for (; _indice < file_text.size(); _indice++) {
         if (file_text[_indice].compare(".chipsets:") == 0) {
-            if (file_text[_indice + 1].compare(".links:") == 0 || file_text[_indice + 1].compare("") == 0) {
+            if (_indice + 1 >= file_text.size() ||
+                file_text[_indice + 1].compare(".links:") == 0 ||
+                file_text[_indice + 1].empty()) {
                 throw Circuit::Error("ERROR: Input not found in chipset.");
             }
             _indice++;
@@ -162,30 +164,43 @@ std::unique_ptr<nts::IComponent> Parsing::createComponent(const std::string& com
 
 void Parsing::ChipsetParse(std::vector<std::string> file_text)
 {
-    for (; _indice < file_text.size() && file_text[_indice].compare(".links:") != 0; _indice++) {
-        std::string component;
-        std::string name;
+    while (_indice < file_text.size() && file_text[_indice] != ".links:") {
+        if (file_text[_indice].empty()) {
+            _indice++;
+            continue;
+        }
+
+        std::string component, name;
         std::size_t pos = 0;
 
-        for (pos = 0; file_text[_indice][pos] != ' '; pos++) {
-            component += file_text[_indice][pos];
-        }
-        for (; file_text[_indice][pos] == ' '; pos++) {}
-        for (; pos < file_text[_indice].length(); pos++) {
-            if (file_text[_indice][pos] == '#'
-                || file_text[_indice][pos] == ' ')
-                break;
-            name += file_text[_indice][pos];
-        }
-
-        if (name.empty())
+        if (file_text[_indice].size() < 2) {
             throw Circuit::Error("ERROR: Invalid chipset format.");
+        }
 
-        auto find = this->_chipset.find(name);
-        if (find != this->_chipset.end())
-            throw Circuit::Error(
-                "ERROR: Several components share the same name.");
-        this->_chipset[name] = createComponent(component);
+        while (pos < file_text[_indice].size() && file_text[_indice][pos] != ' ') {
+            component += file_text[_indice][pos++];
+        }
+
+        while (pos < file_text[_indice].size() && file_text[_indice][pos] == ' ') {
+            pos++;
+        }
+
+        while (pos < file_text[_indice].size() &&
+               file_text[_indice][pos] != '#' &&
+               file_text[_indice][pos] != ' ') {
+            name += file_text[_indice][pos++];
+        }
+
+        if (component.empty() || name.empty()) {
+            throw Circuit::Error("ERROR: Invalid chipset format.");
+        }
+
+        if (_chipset.find(name) != _chipset.end()) {
+            throw Circuit::Error("ERROR: Several components share the same name.");
+        }
+
+        _chipset[name] = createComponent(component);
+        _indice++;
     }
 }
 
