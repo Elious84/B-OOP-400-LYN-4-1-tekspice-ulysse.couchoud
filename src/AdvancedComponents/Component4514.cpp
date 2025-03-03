@@ -32,10 +32,10 @@ nts::Tristate nts::Component4514::compute(std::size_t pin)
     strobe = this->getLink(1);
     inhibit = this->getLink(23);
 
-    if (pin1 == nts::Tristate::Undefined || pin2 == nts::Tristate::Undefined ||
-        pin3 == nts::Tristate::Undefined || pin4 == nts::Tristate::Undefined ||
-        strobe == nts::Tristate::Undefined || inhibit == nts::Tristate::Undefined)
-        return nts::Tristate::Undefined;
+    // if (pin1 == nts::Tristate::Undefined || pin2 == nts::Tristate::Undefined ||
+    //     pin3 == nts::Tristate::Undefined || pin4 == nts::Tristate::Undefined ||
+    //     strobe == nts::Tristate::Undefined || inhibit == nts::Tristate::Undefined)
+    //     return nts::Tristate::Undefined;
 
     if (strobe == nts::Tristate::False || inhibit == nts::Tristate::True)
         return nts::Tristate::True;
