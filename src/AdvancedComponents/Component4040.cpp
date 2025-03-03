@@ -55,9 +55,9 @@ nts::Tristate nts::Component4040::compute(std::size_t pin)
     auto it = tableVerity.find(pin);
     if (it != tableVerity.end()){
         if (_counter & (1 << it->second)){
-            return nts::Tristate::False;
-        } else
             return nts::Tristate::True;
+        } else
+            return nts::Tristate::False;
     }
-    return nts::Tristate::True;
+    return nts::Tristate::False;
 }
