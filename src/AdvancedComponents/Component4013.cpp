@@ -37,16 +37,16 @@ nts::Tristate nts::Component4013::compute(std::size_t pin)
     }
 
     if (data == False && reset == False && set == False)
-        return (pin == 1 || pin == 13) ? nts::Tristate::True : nts::Tristate::False;
-    if (data == True && reset == False && set == False)
         return (pin == 1 || pin == 13) ? nts::Tristate::False : nts::Tristate::True;
+    if (data == True && reset == False && set == False)
+        return (pin == 1 || pin == 13) ? nts::Tristate::True : nts::Tristate::False;
     if (reset == False && set == False)
         return (pin == 1 || pin == 13) ? compute(1) : compute(2);
     if (reset == True && set == False)
-        return (pin == 1 || pin == 13) ? nts::Tristate::True : nts::Tristate::False;
-    if (reset == False && set == True)
         return (pin == 1 || pin == 13) ? nts::Tristate::False : nts::Tristate::True;
+    if (reset == False && set == True)
+        return (pin == 1 || pin == 13) ? nts::Tristate::True : nts::Tristate::False;
     if (reset == True && set == True)
-        return nts::Tristate::False;
+        return nts::Tristate::True;
     return nts::Tristate::Undefined;
 }
