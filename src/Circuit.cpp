@@ -102,6 +102,7 @@ void Circuit::loop()
 void Circuit::CLI()
 {
     std::cout << "> ";
+    std::string my_line = "";
     std::signal(SIGINT, signalHandler);
     for (std::string my_line; std::getline(std::cin, my_line); ){
         if (my_line == "display"){
