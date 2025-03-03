@@ -29,10 +29,14 @@ void nts::Component4017::simulate(std::size_t)
 
     if (reset == nts::Tristate::True){
         _counter = 0;
+        _oldValue = nts::Tristate::False;
         return;
     }
 
-    if (input1 == nts::Tristate::True && _oldValue == nts::Tristate::False){
+    nts::Tristate prevValue = _oldValue;
+    _oldValue = input1;
+
+    if (input1 == nts::Tristate::True && prevValue == nts::Tristate::False){
         if (input2 != nts::Tristate::True){
             _counter += 1;
         }
@@ -41,7 +45,6 @@ void nts::Component4017::simulate(std::size_t)
 
     if (_counter >= 10)
         _counter = 0;
-    _oldValue = input1;
 }
 
 nts::Tristate nts::Component4017::compute(std::size_t pin)
