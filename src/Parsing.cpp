@@ -43,7 +43,7 @@ Parsing::~Parsing()
 }
 
 
-bool Parsing::isNumber(const std::string& str) {
+bool Parsing::isNumber(const std::string& str) const {
     if (str.empty())
         return false;
     size_t start = (str[0] == '+' || str[0] == '-') ? 1 : 0;
@@ -125,7 +125,7 @@ void Parsing::OpenFile()
     myfile.close();
 }
 
-static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>>& getComponentFactory() {
+static inline const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>>& getComponentFactory() {
     static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> componentFactory = {
         {"input", []() { return std::make_unique<nts::InputComponent>(); }},
         {"output", []() { return std::make_unique<nts::OutputComponent>(); }},
@@ -153,7 +153,6 @@ static const std::unordered_map<std::string, std::function<std::unique_ptr<nts::
     };
     return componentFactory;
 }
-
 std::unique_ptr<nts::IComponent> Parsing::createComponent(const std::string& component) {
     const auto& factory = getComponentFactory();
     auto it = factory.find(component);
@@ -162,7 +161,7 @@ std::unique_ptr<nts::IComponent> Parsing::createComponent(const std::string& com
     throw Circuit::Error("ERROR: Unknown component name.");
 }
 
-void Parsing::ChipsetParse(std::vector<std::string> file_text)
+void Parsing::ChipsetParse(const std::vector<std::string>& file_text)
 {
     while (_indice < file_text.size() && file_text[_indice] != ".links:") {
         if (file_text[_indice].empty()) {
@@ -204,7 +203,7 @@ void Parsing::ChipsetParse(std::vector<std::string> file_text)
     }
 }
 
-void Parsing::LinkParse(std::vector<std::string> file_text)
+void Parsing::LinkParse(const std::vector<std::string>& file_text)
 {
     for (; _indice < file_text.size(); _indice++) {
         std::string component1 = "";

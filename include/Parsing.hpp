@@ -25,10 +25,10 @@ class Parsing {
 
         void OpenFile();
         std::string CleanUp(const std::string&);
-        void ChipsetParse(std::vector<std::string>);
-        void LinkParse(std::vector<std::string>);
+        void ChipsetParse(const std::vector<std::string>&);
+        void LinkParse(const std::vector<std::string>&);
         std::unique_ptr<nts::IComponent> createComponent(const std::string& component);
-        bool isNumber(const std::string& str);
+        bool isNumber(const std::string& str) const;
 
     protected:
         std::map<std::string, std::unique_ptr<nts::IComponent>> _chipset;
