@@ -37,15 +37,7 @@ nts::Tristate nts::Component4040::compute(std::size_t pin)
     if (pin > _maxPin)
         throw nts::AComponent::Error("4040 ERROR: The pin is unavailable");
 
-    nts::Tristate clock, reset;
-
-    clock = this->getLink(10);
-    reset = this->getLink(11);
-
-    if (clock == nts::Tristate::Undefined || reset == nts::Tristate::Undefined)
-        return nts::Tristate::Undefined;
-
-    std::map<std::size_t, std::size_t>tableVerity = {
+    static const std::map<std::size_t, std::size_t> tableVerity = {
         {9,  0}, {7,  1}, {6,  2},
         {5,  3}, {3,  4}, {2,  5},
         {4,  6}, {13, 7}, {12, 8},
@@ -53,11 +45,13 @@ nts::Tristate nts::Component4040::compute(std::size_t pin)
     };
 
     auto it = tableVerity.find(pin);
-    if (it != tableVerity.end()){
-        if (_counter & (1 << it->second)){
-            return nts::Tristate::True;
-        } else
-            return nts::Tristate::False;
+    if (it != tableVerity.end()) {
+        nts::Tristate result = (_counter & (1 << it->second)) ? nts::Tristate::True : nts::Tristate::False;
+
+
+        return result;
     }
-    return nts::Tristate::False;
+
+    return nts::Tristate::Undefined;
 }
+
