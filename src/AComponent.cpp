@@ -42,33 +42,16 @@ void nts::AComponent::setLinkOther(std::size_t pin, nts::IComponent &other, std:
 
 nts::Tristate nts::AComponent::getLink(std::size_t pin) const
 {
-    if (pin > _maxPin) {
-        throw nts::AComponent::Error("ERROR: The pin is unavailable");
-    }
-
     auto pos = _link.find(pin);
-    if (pos == _link.end()) {
-        return nts::Tristate::Undefined;
-    }
 
+    if (_maxPin < pin)
+        throw nts::AComponent::Error("ERROR: The pin is unavailable");
+    if (pos == _link.end())
+        return nts::Tristate::Undefined;
     IComponent *linkedComponent = pos->second.first;
     std::size_t linkedPin = pos->second.second;
 
-    if (!linkedComponent) {
-        throw nts::AComponent::Error("ERROR: Null component linked to pin " + std::to_string(pin));
-    }
-
-    // Vérification anti-boucle (ajout d'un mécanisme pour éviter une récursion infinie)
-    static thread_local std::unordered_set<const IComponent*> visited;
-    if (visited.count(linkedComponent)) {
-        return nts::Tristate::Undefined;  // Évite une boucle infinie
-    }
-
-    visited.insert(linkedComponent);
-    nts::Tristate result = linkedComponent->compute(linkedPin);
-    visited.erase(linkedComponent);
-
-    return result;
+    return linkedComponent->compute(linkedPin);
 }
 
 std::string nts::AComponent::getComponentName() const
