@@ -92,6 +92,10 @@ void Parsing::OpenFile()
     if (_argc == 1) {
         throw Circuit::Error("ERROR: You need to provide a file");
     }
+    std::string filename = _argv[1];
+    if (filename.size() < 4 || filename.substr(filename.size() - 4) != ".nts") {
+        throw Circuit::Error("ERROR: Invalid file format. Expected a .nts file");
+    }
     std::ifstream myfile(_argv[1]);
     std::string myline;
     std::vector<std::string> file_text;
