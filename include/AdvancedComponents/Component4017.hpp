@@ -19,5 +19,6 @@ namespace nts {
         private:
             std::size_t _counter;
             nts::Tristate _oldValue;
+            bool _firstReset;
     };
 };

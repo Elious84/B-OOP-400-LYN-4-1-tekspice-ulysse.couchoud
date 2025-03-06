@@ -13,6 +13,7 @@ nts::Component4017::Component4017()
     _componentName = "4017";
     _counter = 0;
     _oldValue = nts::Tristate::False;
+    _firstReset = false;
 }
 
 nts::Component4017::~Component4017()
@@ -28,8 +29,9 @@ void nts::Component4017::simulate(std::size_t)
     reset = this->getLink(15);
 
     if (reset == nts::Tristate::True){
+        _firstReset = true;
         _counter = 0;
-        _oldValue = nts::Tristate::False;
+        _oldValue = nts::Tristate::True;
         return;
     }
 
@@ -41,7 +43,6 @@ void nts::Component4017::simulate(std::size_t)
             _counter += 1;
         }
     }
-    // std::cout << "DEBUG:\ninput1 = " << input1 << "\noldValue = " << _oldValue << "\ninput2 = " << input2 << std::endl;
 
     if (_counter >= 10)
         _counter = 0;
@@ -61,6 +62,9 @@ nts::Tristate nts::Component4017::compute(std::size_t pin)
     if (input1 == nts::Tristate::Undefined || reset == nts::Tristate::Undefined || input2 == nts::Tristate::Undefined)
         return nts::Tristate::Undefined;
 
+    if (_firstReset == false)
+        return nts::Tristate::Undefined;
+
     std::map<std::size_t, std::size_t>tableVerity = {
         {3,  0}, {2,  1}, {4,  2},
         {7,  3}, {10,  4}, {1,  5},
@@ -69,7 +73,7 @@ nts::Tristate nts::Component4017::compute(std::size_t pin)
     };
 
     if (pin == 12){
-        if (_counter == 9)
+        if (_counter >= 0 && _counter < 5)
             return nts::Tristate::True;
         else
             return nts::Tristate::False;
