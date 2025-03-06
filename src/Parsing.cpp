@@ -31,6 +31,8 @@
 #include "../include/AdvancedComponents/Component4017.hpp"
 #include "../include/AdvancedComponents/Component4512.hpp"
 #include "../include/AdvancedComponents/Component4801.hpp"
+#include <iterator>
+#include <ostream>
 #include <string>
 
 Parsing::Parsing(int argc, char **argv) : _argc(argc), _argv(argv), _indice(0)
@@ -86,6 +88,7 @@ std::string Parsing::CleanUp(const std::string &line)
 
 void Parsing::OpenFile()
 {
+    int check = 0;
     if (_argc == 1) {
         throw Circuit::Error("ERROR: You need to provide a file");
     }
@@ -116,11 +119,16 @@ void Parsing::OpenFile()
             }
             _indice++;
             this->ChipsetParse(file_text);
+            check = 1;
         }
         if (file_text[_indice].compare(".links:") == 0) {
             _indice++;
             this->LinkParse(file_text);
+            check = 1;
         }
+    }
+    if (check == 0) {
+        throw Circuit::Error("ERROR: Input not found in chipset.");
     }
     myfile.close();
 }
@@ -205,7 +213,7 @@ void Parsing::ChipsetParse(const std::vector<std::string>& file_text)
 
 void Parsing::LinkParse(const std::vector<std::string>& file_text)
 {
-    for (; _indice < file_text.size(); _indice++) {
+    for (; _indice < file_text.size() ; _indice++) {
         std::string component1 = "";
         std::string component2 = "";
         std::string nbr_pin = "";
@@ -227,7 +235,9 @@ void Parsing::LinkParse(const std::vector<std::string>& file_text)
         for (; isdigit(file_text[_indice][pos]); pos++) {
             nbr_pin.append(1, file_text[_indice][pos]);
         }
-        pin1 = std::stoi(nbr_pin);
+        if (isNumber(nbr_pin)) {
+            pin1 = std::stoi(nbr_pin);
+        }
         pos += 1;
         for (; file_text[_indice][pos] == ' '; pos++) {}
         for (; file_text[_indice][pos] != ':' && file_text[_indice][pos] != '\0'; pos++) {
