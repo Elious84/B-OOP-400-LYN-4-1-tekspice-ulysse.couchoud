@@ -16,5 +16,6 @@ namespace nts {
             virtual nts::Tristate compute(std::size_t pin) override;
         protected:
         private:
+            nts::Tristate _carry;
     };
 };

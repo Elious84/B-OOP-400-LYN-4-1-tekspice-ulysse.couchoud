@@ -11,6 +11,7 @@ nts::Component4008::Component4008()
 {
     _maxPin = 16;
     _componentName = "4008";
+    _carry = nts::Tristate::False;
 }
 
 nts::Component4008::~Component4008()
@@ -22,7 +23,7 @@ nts::Tristate nts::Component4008::compute(std::size_t pin)
     if (pin > _maxPin)
         throw nts::AComponent::Error("4008 ERROR: The pin is unavailable");
 
-    nts::Tristate pin1, pin2, pin3, sum, carry;
+    nts::Tristate pin1, pin2, pin3, ret;
 
     if (pin == 10) {
         pin1 = this->getLink(7);
@@ -46,26 +47,18 @@ nts::Tristate nts::Component4008::compute(std::size_t pin)
         return nts::Tristate::Undefined;
     }
 
-    if (pin1 == Undefined || pin2 == Undefined || this->getLink(9) == Undefined)
+    if (pin1 == nts::Tristate::Undefined || pin2 == nts::Tristate::Undefined || this->getLink(9))
         return nts::Tristate::Undefined;
 
     int val1 = (pin1 == nts::Tristate::True) ? 1 : 0;
     int val2 = (pin2 == nts::Tristate::True) ? 1 : 0;
     int val3 = (pin3 == nts::Tristate::True) ? 1 : 0;
 
-    int sumInt = (val1 ^ val2) ^ val3;
-    int carryInt = (val1 & val2) | (val1 & val3) | (val2 & val3);
+    int sumInt = val1 + val2 + val3;
 
-    if (sumInt == 1)
-        sum = nts::Tristate::True;
-    else
-        sum = nts::Tristate::False;
-    if (carryInt == 1)
-        carry = nts::Tristate::True;
-    else
-        carry = nts::Tristate::False;
+    this->_carry = (sumInt >= 2) ? nts::Tristate::True : nts::Tristate::False;
 
-    if (pin == 14)
-        return carry;
-    return sum;
+    ret = (sumInt % 2 == 1) ? nts::Tristate::True : nts::Tristate::False;
+
+    return ret;
 }
