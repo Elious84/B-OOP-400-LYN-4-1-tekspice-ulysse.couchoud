@@ -18,9 +18,9 @@ nts::ClockComponent::~ClockComponent()
 {
 }
 
-void nts::ClockComponent::simulate(std::size_t pin)
+void nts::ClockComponent::simulate(std::size_t tick)
 {
-    nts::Tristate currentState = compute(pin);
+    nts::Tristate currentState = compute(1);
     if (currentState != nts::Tristate::Undefined){
         nts::Tristate newState = (currentState == nts::Tristate::True) ? nts::Tristate::False : nts::Tristate::True;
         this->setStatus(newState);

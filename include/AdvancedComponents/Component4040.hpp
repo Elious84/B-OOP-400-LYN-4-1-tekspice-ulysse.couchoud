@@ -18,5 +18,6 @@ namespace nts {
         protected:
         private:
             std::size_t _counter;
+            bool _firstReset;
     };
 };

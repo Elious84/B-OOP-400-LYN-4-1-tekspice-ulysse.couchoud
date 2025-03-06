@@ -81,7 +81,7 @@ void Circuit::simulate()
         }
     }
     for (auto &i : _chipset){
-        i.second->simulate(1);
+        i.second->simulate(_tick);
     }
     _mapTemp.clear();
 }
